@@ -1,0 +1,2 @@
+# autocrlf 가 켜진 PC 에서도 bash 가 읽을 수 있게 줄바꿈을 LF 로 고정
+*.sh text eol=lf
