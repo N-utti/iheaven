@@ -3,3 +3,6 @@ dist/
 .astro/
 .gstack/
 .omc/
+.lane
+.lane-logs/
+.env
