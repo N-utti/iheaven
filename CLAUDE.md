@@ -25,3 +25,7 @@ bash scripts/lane.sh dev          # 화면 띄우기 (info = 주소 보기 · pr
 - DB 가 없어 DB 분리 단계는 없다. main 폴더에 `.env` 가 생기면 `setup` 이 그대로 복사한다.
 - 같은 번호를 두 레인에 주지 않는다(포트가 겹치면 astro 가 다음 번호로 넘어가 옆 레인 포트를 차지할 수 있다).
 - 스크립트를 고치면 `bash scripts/lane.test.sh` 를 돌린다.
+
+## 최근 착지
+
+새 대화는 `docs/handoffs/` 의 가장 최근 파일부터 읽는다. 지금: `docs/handoffs/2026-12-09-새홈페이지-기능제안.md`
