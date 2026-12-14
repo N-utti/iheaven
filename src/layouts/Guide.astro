@@ -1,0 +1,67 @@
+---
+import Base from './Base.astro';
+import { TEL, BOOKING } from '../site.js';
+// 「미리 준비하는 보호자 안내」 글 공용 틀. 목록·순서는 여기 한 곳에서. 글을 늘리면 public/sitemap.xml · llms.txt 도 같이
+// 사실(가격·시간·허가번호)은 메인·FAQ 와 같은 값만. 바꿀 땐 그쪽도 같이
+export const guides = [
+  { slug: 'guide-signs', title: '마지막이 가까워졌다는 신호', lead: '나이 들거나 아픈 아이에게서 보이는 변화와, 그때 보호자가 해 줄 수 있는 것' },
+  { slug: 'guide-prepare', title: '미리 준비해 두면 좋은 것', lead: '장례식장 고르는 기준, 가족과 미리 정할 것, 집에 두면 좋은 물건' },
+  { slug: 'guide-process', title: '장례 절차와 그 뒤에 할 일', lead: '연락부터 화장·안치까지의 순서, 동물등록 말소 신고' },
+  { slug: 'guide-cost', title: '반려동물 장례 비용 안내', lead: '아이헤븐 장례 구성별 비용과 추가 비용이 생기는 경우' },
+];
+const { slug, title, description } = Astro.props;
+const i = guides.findIndex((g) => g.slug === slug);
+const prev = guides[i - 1], next = guides[i + 1];
+---
+<Base title={`${title} | 아이헤븐 보호자 안내`} description={description}>
+  <article class="guide wrap">
+    <p class="guide-eyebrow"><a href="guide.html">미리 준비하는 보호자 안내</a> · {i + 1}/{guides.length}</p>
+    <h1>{title}</h1>
+    <slot />
+    <aside class="guide-cta">
+      <p>지금 아이 상태가 걱정되거나 미리 여쭤보고 싶은 것이 있다면, 일이 생기기 전이라도 편하게 전화 주세요. 상담은 24시간 받습니다.</p>
+      <div>
+        <a class="btn" href={`tel:${TEL}`}>24시 장례상담 {TEL}</a>
+        <a class="btn btn--line" href={BOOKING} target="_blank" rel="noopener">네이버 예약</a>
+      </div>
+    </aside>
+    <nav class="guide-pager" aria-label="다른 안내 글">
+      {prev ? <a href={`${prev.slug}.html`}><span>이전 글</span>{prev.title}</a> : <span />}
+      {next ? <a href={`${next.slug}.html`} class="is-next"><span>다음 글</span>{next.title}</a> : <a href="guide.html" class="is-next"><span>목록</span>보호자 안내 전체</a>}
+    </nav>
+  </article>
+</Base>
+
+<style is:global>
+  .guide { max-width: 760px; padding-block: 72px 120px; }
+  .guide-eyebrow { font-size: 14px; color: var(--gold-deep); margin-bottom: 12px; }
+  .guide h1 { font-size: clamp(28px, 3.2vw, 38px); margin-bottom: 28px; }
+  .guide h2 { font-size: 21px; margin: 52px 0 14px; padding-top: 4px; }
+  .guide h3 { font-size: 17px; margin: 28px 0 8px; }
+  .guide p + p { margin-top: 14px; }
+  .guide ul, .guide ol { padding-left: 1.3em; margin: 12px 0 0; }
+  .guide li + li { margin-top: 8px; }
+  .guide strong { color: var(--ink); }
+  .guide .lede { font-size: 18px; color: var(--ink); }
+  .guide .note { text-align: left; margin-top: 20px; padding: 18px 20px; background: var(--soft); border-radius: 8px; font-size: 15px; }
+  .guide table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 15px; }
+  .guide th, .guide td { border-bottom: 1px solid var(--line); padding: 12px 8px; text-align: left; vertical-align: top; }
+  .guide th { color: var(--ink); font-weight: 600; white-space: nowrap; }
+  .guide td.num { text-align: right; white-space: nowrap; }
+  /* 좁은 화면: 표를 줄마다 카드처럼 쌓음. 머리 줄은 숨기고 금액 칸 앞에 data-label 을 붙임 */
+  @media (max-width: 640px) {
+    .guide table, .guide tbody, .guide tr, .guide th, .guide td { display: block; }
+    .guide thead { display: none; }
+    .guide tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .guide th, .guide td { border: 0; padding: 2px 0; }
+    .guide td.num { text-align: left; }
+    .guide td[data-label]::before { content: attr(data-label) ' '; color: var(--muted); }
+  }
+  .guide-cta { margin-top: 64px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); }
+  .guide-cta div { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .guide-pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 40px; }
+  .guide-pager a { display: flex; flex-direction: column; color: var(--ink); font-weight: 600; max-width: 48%; }
+  .guide-pager a span { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .guide-pager .is-next { text-align: right; margin-left: auto; }
+  .guide-pager a:hover { color: var(--gold-deep); }
+</style>

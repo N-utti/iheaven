@@ -28,6 +28,11 @@
 - [루세떼](https://i-heaven.kr/lucete.html): 유골분으로 만드는 순도 99.99% 유골 보석(특허 제10-1124873호), 장례 구성과 주얼리 가격
 - [헤븐 하우스](https://i-heaven.kr/house.html): 반려동물 납골당, 단별 1년 안치 비용
 - [자주 묻는 질문](https://i-heaven.kr/faq.html): 위치, 장례 비용, 예약 방법, 운영 시간, 개별화장·참관, 루세떼, 헤븐 하우스에 대한 질문과 답
+- [미리 준비하는 보호자 안내](https://i-heaven.kr/guide.html): 노령·투병 중인 아이의 보호자를 위한 안내 글 4편
+  - [마지막이 가까워졌다는 신호](https://i-heaven.kr/guide-signs.html)
+  - [미리 준비해 두면 좋은 것](https://i-heaven.kr/guide-prepare.html): 장례식장 고르는 기준(허가, 개별화장·참관, 비용 공개)
+  - [장례 절차와 그 뒤에 할 일](https://i-heaven.kr/guide-process.html): 장례 순서, 30일 안 동물등록 말소 신고
+  - [반려동물 장례 비용 안내](https://i-heaven.kr/guide-cost.html): 구성별 비용, 부가세 포함 금액
 
 ## 아이가 떠났을 때 (사후 기초 수습)
 

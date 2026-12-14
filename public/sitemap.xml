@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- ponytail: 페이지 6개라 손으로 씀. 페이지를 늘리거나 내용을 고치면 여기 lastmod 도 같이 -->
+<!-- ponytail: 페이지가 적어 손으로 씀. 페이지를 늘리거나 내용을 고치면 여기 lastmod 도 같이 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://i-heaven.kr/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://i-heaven.kr/service.html</loc><lastmod>2026-11-23</lastmod></url>
@@ -7,4 +7,9 @@
   <url><loc>https://i-heaven.kr/house.html</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://i-heaven.kr/faq.html</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://i-heaven.kr/privacy.html</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://i-heaven.kr/guide.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://i-heaven.kr/guide-signs.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://i-heaven.kr/guide-prepare.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://i-heaven.kr/guide-process.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://i-heaven.kr/guide-cost.html</loc><lastmod>2026-12-15</lastmod></url>
 </urlset>
