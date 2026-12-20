@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { TEL, ADDRESS, NAVER_PLACE } from '../site.js';
+import { TEL, ADDRESS, NAVER_PLACE, BUSAN_ADDRESS, BUSAN_TEL } from '../site.js';
 
 const features = [
   { id: 'service', title: '1:1 책임장례, 단독 추모', photo: 'service.jpg', alt: '장례지도사 두 명이 흰 장갑을 끼고 염습하는 모습', text: '장례지도사 1:1 배정과 100% 예약제, 개별화장과 보호자 참관으로 서두르지 않는 작별을 드립니다.', link: 'service.html' },
@@ -129,6 +129,7 @@ const mapQuery = encodeURIComponent(ADDRESS);
           <div><dt>장례 예약</dt><dd>24시간, {TEL}</dd></div>
           <div><dt>운영 시간</dt><dd>매일 오전 9시 - 오후 10시</dd></div>
           <div><dt>헤븐 하우스 방문</dt><dd>오전 9시 - 오후 6시, 연중무휴</dd></div>
+          <div><dt>부산 상담소</dt><dd>{BUSAN_ADDRESS}<br /><span>24시간 상담, <a href={`tel:${BUSAN_TEL}`}>{BUSAN_TEL}</a></span></dd></div>
         </dl>
         <!-- 디자인 시안(brand-naver/kakao-icon.png)을 CSS·SVG 로 그림. 이미지는 275×45 라 고해상도에서 흐려서 -->
         <div class="map-links">
