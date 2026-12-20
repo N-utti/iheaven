@@ -2,11 +2,30 @@
 import Base from '../layouts/Base.astro';
 import { TEL, ADDRESS, NAVER_PLACE, BUSAN_ADDRESS, BUSAN_TEL } from '../site.js';
 
-const features = [
-  { id: 'service', title: '1:1 책임장례, 단독 추모', photo: 'service.jpg', alt: '장례지도사 두 명이 흰 장갑을 끼고 염습하는 모습', text: '장례지도사 1:1 배정과 100% 예약제, 개별화장과 보호자 참관으로 서두르지 않는 작별을 드립니다.', link: 'service.html' },
+// 구성은 docs/reference/08-디자인-레퍼런스.md §3 권장 구조. 사실(절차·시간·금액)은 service · guide-cost · house 화면과 같은 값
+const now = [
+  ['서두르지 않으셔도 됩니다', '수건으로 머리를 조금 높게 받치고, 몸 아래에 배변 패드나 큰 수건을 깔아 주세요.'],
+  ['더운 날에는 서늘하게', '아이스팩을 수건으로 감싸 배나 등 쪽에 놓아 주세요.'],
+  ['전화 주세요', `24시간 ${TEL}. 예약 시간과 오시는 방법을 안내해 드립니다.`],
+  ['예약한 시간에 방문', '담요나 큰 수건으로 감싸 안거나, 상자에 넣어 흔들리지 않게 이동해 주세요.'],
+];
+
+const process = [
+  ['상담 · 예약', '24시간 전화로 상담합니다. 100% 예약제라 다른 가족과 겹치지 않습니다.'],
+  ['염습 · 추모', '담당 장례지도사가 염습하고, 단독 추모실에서 가족만의 시간을 보냅니다.'],
+  ['개별화장', '한 아이씩 화장합니다. 보호자는 참관실에서 모든 과정을 지켜보실 수 있습니다.'],
+  ['유골 인도 · 안치', '유골함에 모셔 드립니다. 원하시면 헤븐 하우스에 안치하거나 루세떼로 간직합니다.'],
+];
+
+const signature = [
   { id: 'lucete', title: '영원한 빛, 루세떼', photo: 'lucete.jpg', alt: '원목 함에 담긴 초록빛 루세떼 스톤과 강아지 조각', text: '유골분을 순도 99.99%의 보석으로 만들어 반지와 목걸이로 언제나 곁에 두실 수 있습니다.', link: 'lucete.html' },
   { id: 'house', title: '안식처, 헤븐 하우스', photo: 'house.jpg', alt: '밝은 흰색 안치단이 늘어선 헤븐 하우스 내부', text: '편히 쉴 수 있는 쾌적한 공간. 오전 9시부터 오후 6시까지 연중무휴로 찾아오실 수 있습니다.', link: 'house.html' },
-  { id: 'aftercare', title: '아이가 떠났을 때', photo: 'aftercare.jpg', alt: '흰 국화 옆에 놓인 강아지 조각', text: '서두르지 않으셔도 됩니다. 집에서 할 수 있는 사후 기초 수습 방법을 안내해 드립니다.', link: '#aftercare' },
+];
+
+const spaces = [
+  ['memorial.jpg', '꽃과 조명으로 꾸민 단독 추모실', '단독 추모실', '한 가족만 머무는 공간에서 충분히 인사합니다.'],
+  ['service-hero-2.jpg', '유리창 너머로 화장 과정을 지켜볼 수 있는 참관실', '참관실', '유리창 너머로 화장의 모든 과정을 지켜봅니다.'],
+  ['house-1.jpg', '흰색 안치단이 벽면을 채운 헤븐 하우스', '헤븐 하우스', '언제든 다시 찾아올 수 있는 안치 공간입니다.'],
 ];
 
 const plans = [
@@ -40,31 +59,46 @@ const mapQuery = encodeURIComponent(ADDRESS);
         <h1>가족이었던 아이의 마지막 산책길, <br /><strong>아이헤븐</strong>이 함께합니다.</h1>
         <div class="hero-cta">
           <a class="btn btn--light" href={`tel:${TEL}`}>24시 장례상담 {TEL}</a>
+          <a class="hero-link" href="#process">장례 절차</a>
+          <a class="hero-link" href="#price">장례 비용</a>
         </div>
       </div>
-      <a class="hero-scroll" href="#service" aria-label="아래로 스크롤"><span>SCROLL</span><i aria-hidden="true"></i></a>
+      <a class="hero-scroll" href="#now" aria-label="아래로 스크롤"><span>SCROLL</span><i aria-hidden="true"></i></a>
     </div>
   </section>
 
-  <section class="section features" id="service">
-    <!-- .features .wrap 은 카드 격자·캐러셀이라 제목은 그 밖에 -->
-    <div class="section-head">
-      <p class="eyebrow">HEAVEN SERVICE</p>
-      <h2>아이헤븐이 준비한 네 가지</h2>
+  <section class="section now soft" id="now">
+    <div class="wrap now-inner">
+      <div class="now-head">
+        <p class="eyebrow">아이가 떠났다면</p>
+        <h2>지금 해야 할 일</h2>
+        <p>당황스러운 순간이지만 서두르지 않으셔도 됩니다. 아래 네 가지만 먼저 해 주세요.</p>
+        <div class="now-cta">
+          <a class="btn" href={`tel:${TEL}`}>24시 장례상담 {TEL}</a>
+          <a class="text-link" href="#aftercare">자세한 수습 방법</a>
+        </div>
+      </div>
+      <ol class="now-list">
+        {now.map(([title, text], i) => (
+          <li><span class="step-num">{i + 1}</span><div><h3>{title}</h3><p>{text}</p></div></li>
+        ))}
+      </ol>
     </div>
+  </section>
+
+  <section class="section process" id="process">
     <div class="wrap">
-      {features.map((f) => {
-        // 상세페이지가 있는 카드는 카드 전체를 링크로
-        const Tag = f.link ? 'a' : 'article';
-        return (
-          <Tag class:list={['feature', { 'feature--link': f.link }]} href={f.link}>
-            <img class="feature-photo" src={`images/${f.photo}`} alt={f.alt} loading="lazy" style={f.link && `view-transition-name: ${f.id}-photo`} />
-            <h2>{f.title}</h2>
-            <p>{f.text}</p>
-            {f.link && <span class="feature-more">자세히 보기 <span aria-hidden="true">→</span></span>}
-          </Tag>
-        );
-      })}
+      <div class="section-head">
+        <p class="eyebrow">장례 절차</p>
+        <h2>상담부터 유골 인도까지, 네 단계</h2>
+        <p>모든 과정에 장례지도사 한 사람이 처음부터 끝까지 함께합니다.</p>
+      </div>
+      <ol class="process-list">
+        {process.map(([title, text], i) => (
+          <li><span class="process-num">{String(i + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p></li>
+        ))}
+      </ol>
+      <p class="note"><a class="text-link" href="service.html">장례서비스 자세히 보기</a></p>
     </div>
   </section>
 
@@ -84,7 +118,60 @@ const mapQuery = encodeURIComponent(ADDRESS);
           </div>
         ))}
       </div>
-      <p class="price-note"><a class="text-link" href="lucete.html#price">루세떼 장례 800,000원부터</a> · 루세떼 제작만 600,000원<br /><a class="text-link" href="house.html#price">헤븐 하우스 안치 1년 200,000원부터</a></p>
+      <p class="price-note"><a class="text-link" href="lucete.html#price">루세떼 장례 800,000원부터</a> · 루세떼 제작만 600,000원<br /><a class="text-link" href="house.html#price">헤븐 하우스 안치 1년 200,000원부터</a><br />5kg이 넘는 아이는 체중에 따라 달라집니다. <a class="text-link" href="guide-cost.html">부가세 포함 금액과 비용이 달라지는 경우</a></p>
+    </div>
+  </section>
+
+  <section class="section signature" id="signature">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">아이헤븐에만 있는 것</p>
+        <h2>루세떼와 헤븐 하우스</h2>
+      </div>
+      <div class="swipe signature-grid">
+        {signature.map((f) => (
+          <a class="feature feature--link" href={f.link}>
+            <img class="feature-photo" src={`images/${f.photo}`} alt={f.alt} loading="lazy" style={`view-transition-name: ${f.id}-photo`} />
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+            <span class="feature-more">자세히 보기 <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section space soft" id="space">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">공간 · 시설</p>
+        <h2>머무는 곳을 먼저 보여 드립니다</h2>
+      </div>
+      <div class="swipe space-grid">
+        {spaces.map(([src, alt, title, text]) => (
+          <figure>
+            <img src={`images/${src}`} alt={alt} loading="lazy" />
+            <figcaption><strong>{title}</strong>{text}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section trust" id="trust">
+    <div class="wrap trust-inner">
+      <img class="trust-photo" src="images/service.jpg" alt="장례지도사 두 명이 흰 장갑을 끼고 염습하는 모습" loading="lazy" />
+      <div class="trust-copy">
+        <p class="eyebrow">장례지도사 · 허가 정보</p>
+        <h2>장례지도사가 1:1로 끝까지 함께합니다</h2>
+        <p>상담부터 염습, 추모, 화장, 유골 인도까지 반려동물 장례지도사 한 사람이 배정됩니다. 아이헤븐은 허가받은 동물장묘 시설입니다.</p>
+        <dl class="info">
+          <div><dt>동물장묘업 허가</dt><dd>제 5350000-038-2018-0001호 <a class="text-link" href="license.jpg" target="_blank" rel="noopener" onclick="event.preventDefault(); document.getElementById('license').showModal()">허가증 보기</a></dd></div>
+          <div><dt>상호 · 대표</dt><dd>주식회사 아이헤븐 · 임채윤</dd></div>
+          <div><dt>사업자등록번호</dt><dd>757-88-03042</dd></div>
+        </dl>
+        <a class="btn btn--line" href="service.html">장례서비스 자세히 보기</a>
+      </div>
     </div>
   </section>
 
@@ -156,23 +243,6 @@ const mapQuery = encodeURIComponent(ADDRESS);
   const centerFeatured = () => { if (plans && featured && mobile.matches) plans.scrollLeft = featured.offsetLeft - plans.offsetLeft - (plans.clientWidth - featured.offsetWidth) / 2; };
   centerFeatured();
   mobile.addEventListener('change', centerFeatured);
-
-  // 모바일 서비스 카드 자동 넘김. 화면에 보일 때만, 손대면 마지막 터치 후 6초간 쉼, 동작 줄이기 설정이면 안 함
-  const track = document.querySelector<HTMLElement>('.features .wrap');
-  if (track && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let visible = false;
-    let pausedUntil = 0;
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.6 }).observe(track);
-    track.addEventListener('pointerdown', () => { pausedUntil = Date.now() + 6000; });
-    setInterval(() => {
-      if (!mobile.matches || !visible || Date.now() < pausedUntil) return;
-      const step = (track.firstElementChild as HTMLElement).offsetWidth + parseFloat(getComputedStyle(track).columnGap);
-      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-      // Base 의 가로 이징(glide). 없으면 브라우저 smooth
-      const glide = (window as any).glide as ((el: HTMLElement, left: number) => void) | undefined;
-      glide ? glide(track, atEnd ? 0 : track.scrollLeft + step) : track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + step, behavior: 'smooth' });
-    }, 3500);
-  }
 </script>
 
 <style>
@@ -194,34 +264,66 @@ const mapQuery = encodeURIComponent(ADDRESS);
   .hero-cta .btn { font-size: 17px; height: 56px; padding: 0 32px; }
 
 
-  /* 사진 카드 한 줄, 다른 섹션보다 조금 넓게. 모바일은 가로 스크롤 */
-  .features .section-head { padding-inline: 20px; }
-  .features .wrap { width: min(1400px, 100% - 40px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .hero-link { color: #fff; font-size: 16px; border-bottom: 1px solid rgba(255,255,255,.6); padding-bottom: 2px; }
+  .hero-link:hover { color: var(--gold-light); border-color: currentColor; }
+
+  /* 지금 해야 할 일: 왼쪽 제목·전화, 오른쪽 네 줄 */
+  .now-inner { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .now-head { display: grid; gap: 14px; justify-items: start; }
+  .now-head h2 { font-size: clamp(26px, 3.4vh + .6vw, 40px); }
+  .now-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 10px; }
+  .now-list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .now-list li { display: grid; grid-template-columns: 32px 1fr; gap: 0 18px; padding-block: clamp(12px, 2.4vh, 24px); border-top: 1px solid var(--line); }
+  .now-list li:last-child { border-bottom: 1px solid var(--line); }
+  .now-list h3 { font-size: 18px; }
+  .now-list p { font-size: 15px; }
+
+  /* 절차 네 단계: 큰 번호 + 한 줄 설명. 사진 없이 차분하게 */
+  .process-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .process-list li { display: grid; gap: 10px; align-content: start; padding: clamp(18px, 3.4vh, 36px) clamp(16px, 2vw, 32px); border-left: 1px solid var(--line); }
+  .process-list li:first-child { border-left: 0; padding-left: 0; }
+  .process-num { font-size: clamp(30px, 5vh, 46px); line-height: 1; color: var(--gold); font-weight: 500; }
+  .process-list h3 { font-size: 19px; }
+  .process-list p { font-size: 15px; }
+
+  /* 사진 카드. 루세떼·헤븐 하우스는 두 장 크게 */
+  .signature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .feature { display: grid; gap: 10px; grid-template-rows: auto auto 1fr auto; }
   /* 사진 높이를 화면 높이에 묶어 낮은 화면에서도 카드가 한 화면에 */
-  .feature-photo { width: 100%; height: clamp(160px, 28vh, 420px); object-fit: cover; margin-bottom: 10px; }
-  .feature h2 { font-size: 19px; color: var(--brand); }
-  .feature p { font-size: 15px; white-space: pre-line; }
-  .feature h2 { transition: color .2s; }
+  .feature-photo { width: 100%; height: clamp(180px, 40vh, 460px); object-fit: cover; margin-bottom: 10px; }
+  .feature h3 { font-size: 21px; color: var(--brand); transition: color .2s; }
+  .feature p { font-size: 15px; }
   .feature-more { justify-self: start; font-size: 15px; color: var(--gold-deep); border-bottom: 1px solid currentColor; }
   /* 상세페이지 첫 사진으로 이어지는 전환 짝은 카드 inline style 로 (lucete.astro·house.astro .intro-photo) */
-  .feature--link[href="lucete.html"] .feature-photo { object-position: 25% center; /* 세로 크롭에서 강아지 조각이 잘리지 않게 */ }
   /* 호버는 색 변화만. 사진 뜨기·화살표 밀기는 쓰지 않는다 */
   @media (hover: hover) {
-    .feature--link:hover h2 { color: var(--gold-deep); }
+    .feature--link:hover h3 { color: var(--gold-deep); }
   }
+
+  .space-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .space-grid figure { margin: 0; display: grid; gap: 14px; align-content: start; }
+  .space-grid img { width: 100%; height: clamp(180px, 44vh, 480px); object-fit: cover; }
+  .space-grid figcaption { font-size: 15px; }
+  .space-grid strong { display: block; font-size: 18px; color: var(--ink); }
+
+  .trust-inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .trust-photo { width: 100%; height: clamp(240px, 56vh, 560px); object-fit: cover; }
+  .trust-copy { display: grid; gap: 14px; justify-items: start; }
+  .trust-copy h2 { font-size: clamp(24px, 3vh + .6vw, 34px); }
+  .trust-copy .info { margin: 10px 0 14px; font-size: 15px; }
 
   .price { background: var(--soft); }
   .price-note { margin-top: clamp(12px, 2.5vh, 28px); text-align: center; font-size: 15px; color: var(--muted); }
 
+  .aftercare { background: var(--soft); }
   .aftercare .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 1.6vh, 16px); }
   .aftercare .section-head { padding-inline: 20px; margin-bottom: 40px; }
   .steps { list-style: none; margin: 0; padding: 0; display: contents; }
-  .steps li { border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(12px, 2.2vh, 22px) 20px; display: grid; gap: clamp(4px, .9vh, 8px); align-content: start; }
+  .steps li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(12px, 2.2vh, 22px) 20px; display: grid; gap: clamp(4px, .9vh, 8px); align-content: start; }
   .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: var(--ink); display: grid; place-items: center; font-weight: 600; font-size: 16px; }
   .steps h3 { font-size: clamp(15px, 2.1vh, 17px); }
   .steps p { font-size: clamp(13px, 1.8vh, 15px); line-height: 1.5; }
-  .aftercare-note { padding: clamp(12px, 2.2vh, 22px) 20px; border-radius: var(--radius); background: var(--soft); display: grid; gap: 14px; align-content: center; justify-items: start; font-size: clamp(13px, 1.8vh, 15px); line-height: 1.5; color: var(--ink); }
+  .aftercare-note { padding: clamp(12px, 2.2vh, 22px) 20px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); display: grid; gap: 14px; align-content: center; justify-items: start; font-size: clamp(13px, 1.8vh, 15px); line-height: 1.5; color: var(--ink); }
   .aftercare-note br { display: none; }
 
   .location-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(40px, 6vw, 80px); align-items: center; }
@@ -240,7 +342,10 @@ const mapQuery = encodeURIComponent(ADDRESS);
   .btn-map b { font-weight: 700; font-size: 15px; }
 
   @media (max-width: 1080px) {
-    .aftercare .wrap, .features .wrap { grid-template-columns: repeat(2, 1fr); }
+    .aftercare .wrap { grid-template-columns: repeat(2, 1fr); }
+    .process-list { grid-template-columns: repeat(2, 1fr); }
+    .process-list li:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .process-list li:nth-child(n+3) { border-top: 1px solid var(--line); }
   }
   @media (max-width: 860px) {
     .hero { margin-top: -60px; }
@@ -249,10 +354,26 @@ const mapQuery = encodeURIComponent(ADDRESS);
     .hero-cta .btn { font-size: 16px; height: 50px; padding: 0 26px; }
     .hero h1 br { display: none; }
     .location-inner { grid-template-columns: 1fr; gap: 28px; }
-    /* .wrap 의 20px 여백까지 끌어와 화면 끝에서 끝으로 스크롤, 다음 카드가 살짝 보이게 */
-    .features .wrap { width: 100%; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; gap: 14px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
-    .feature { scroll-snap-align: start; }
-    .features .section-head { margin-bottom: 24px; }
+    /* 전화 단추는 한 줄 전체, 바로가기 둘은 그 아래 한 줄 */
+    .hero-cta { gap: 14px 22px; }
+    .hero-cta .btn { flex: 0 0 100%; }
+    .now-inner, .trust-inner { grid-template-columns: 1fr; gap: 24px; }
+    .now-head h2 { font-size: 26px; }
+    .now-list h3 { font-size: 17px; }
+    .now-list li { padding-block: 14px; gap: 0 14px; }
+    /* 절차는 세로 한 줄씩: 번호 왼쪽, 글 오른쪽 */
+    .process-list { grid-template-columns: 1fr; }
+    .process-list li, .process-list li:first-child, .process-list li:nth-child(odd) { grid-template-columns: 44px 1fr; gap: 4px 12px; padding: 16px 0; border-left: 0; border-top: 1px solid var(--line); }
+    .process-list li:first-child { border-top: 0; }
+    .process-num { grid-row: span 2; font-size: 30px; }
+    .process-list h3 { font-size: 17px; align-self: end; }
+    .process .note { margin-top: 12px; }
+    .feature h3 { font-size: 19px; }
+    .space-grid img { height: auto; aspect-ratio: 4 / 3; }
+    .trust-photo { height: auto; aspect-ratio: 16 / 9; }
+    .trust-copy h2 { font-size: 22px; }
+    .trust-copy .info { grid-template-columns: 1fr; gap: 10px; }
+    .trust-copy .info div { grid-template-columns: 1fr; }
     /* 장례비용도 한 장씩 가운데 맞춰 좌우로 넘기는 캐러셀. 첫 화면은 아래 script 가 헤븐 고급 장례(가운데 카드)로 맞춤 */
     .price .section-head { margin-bottom: 12px; }
     .price .section-head h2 { font-size: 22px; }
@@ -280,7 +401,7 @@ const mapQuery = encodeURIComponent(ADDRESS);
     /* 두 버튼이 한 줄에: '바로가기'는 접고 반씩 */
     .btn-map { flex: 1; justify-content: center; padding: 0 10px; }
     .btn-map span { display: none; }
-    .info { gap: 8px 16px; margin-bottom: 20px; font-size: 15px; }
+    .location .info { gap: 8px 16px; margin-bottom: 20px; font-size: 15px; }
   }
   /* 낮은 화면(아이폰 SE 등)에선 여백을 줄이고 안내문을 접어야 비용 카드가 한 화면에 들어옴 */
   @media (max-width: 860px) and (max-height: 700px) {
