@@ -75,3 +75,11 @@ npm run preview  # 빌드 결과 미리보기
 
 - `build.format: 'file'` 설정이라 하위 페이지가 `privacy.html` 처럼 `index.html` 옆에 생성된다(레이아웃의 상대 경로 때문).
 - 전화번호·예약 링크는 `src/site.js` 에서 고친다. 단 `Base.astro` 의 공유 이미지 설명(`og:image:alt`)에 전화번호가 직접 적혀 있으니 같이 바꾼다.
+
+## 문서 (2026-12-20 `venetian18/iheaven-workspace` 에서 합침)
+
+- `NEXT-STEPS.md` — 할 일. 맨 위가 가장 최근 착지 파일을 가리킨다
+- `docs/handoffs/` · `docs/superpowers/specs/` · `docs/marketing/` — 착지 · 기획서 · 마케팅 자료
+- `design/hero-layers/` — 첫 화면 레이어 시안
+- `cloner-docs/` — 옛 홈페이지 보존본의 `CLAUDE.md` · `PRD.md`. 보존본 받기: `git clone -b legacy-iheaven-kr https://github.com/N-utti/iheaven.git cloner`
+- `claude-memory/` — Claude 기억 파일 사본

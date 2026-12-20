@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아이헤븐 레이어 히어로</title>
+<meta name="claude:search" content="반려동물 장례식장 홈페이지 네 화면(첫 화면, 장례서비스, 루세떼, 헤븐 하우스)의 첫 화면 시안. 각 사진을 여러 층으로 나눠 겹치고 마우스와 스크롤에 따라 층마다 다르게 움직이는 패럴랙스 히어로. 탭으로 화면을 바꾸고 레이어 패널에서 층을 켜고 끄거나 입체로 펼쳐 볼 수 있다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#222;--gold:#bca280;--gold-light:#ddbf97;--gold-deep:#a58b6a;--dark:#222;
+  --serif:"Noto Serif KR","AppleMyungjo","Batang",serif;--panel:rgba(20,20,20,.74);--line:rgba(255,255,255,.18)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{background:#111;color:#fff;font-family:var(--serif)}
+body{overflow-x:clip}
+a{color:inherit}
+
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--dark)}
+.photo{position:absolute;inset:0;overflow:hidden;perspective:1400px}
+.split .photo{left:50%}
+.stage{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.layer{position:absolute;inset:-4%;background-size:cover;background-position:var(--pos,center);will-change:transform;
+  transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .4s,outline-color .4s;outline:1px dashed transparent;outline-offset:-1px}
+.tag{position:absolute;font:600 12px/1 system-ui,sans-serif;background:var(--gold);color:#1a1a1a;padding:7px 10px;border-radius:999px;opacity:0;transition:opacity .4s;white-space:nowrap}
+.scrim{position:absolute;inset:0;pointer-events:none;transition:opacity .5s;
+  background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.25) 45%,transparent 70%),linear-gradient(0deg,rgba(0,0,0,.45),transparent 40%),linear-gradient(180deg,rgba(0,0,0,.35),transparent 18%)}
+.split .scrim{background:linear-gradient(180deg,rgba(0,0,0,.4),transparent 20%)}
+
+.hero.explode .stage{transform:translateZ(-520px) rotateX(16deg) rotateY(-28deg) scale(.78)}
+.split.explode .stage{transform:translateZ(-420px) rotateX(14deg) rotateY(-32deg) scale(.82)}
+.hero.explode .layer{outline-color:rgba(255,255,255,.55)}
+.hero.explode .tag{opacity:1;font-size:24px;padding:12px 18px}
+.hero.explode .scrim,.hero.explode .copy,.hero.explode .scroll{opacity:0;pointer-events:none}
+
+.top{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(16px,3vw,44px);gap:16px}
+.top img{width:120px;height:auto;filter:brightness(0) invert(1);cursor:pointer}
+.nav{display:flex;gap:clamp(16px,2.6vw,40px);font-size:15px}
+.nav a{text-decoration:none;padding-bottom:4px;border-bottom:1px solid transparent;cursor:pointer}
+.nav a[aria-current="page"]{border-color:#fff;font-weight:600}
+.nav a:hover{color:var(--gold-light)}
+.cta{display:flex;align-items:center;gap:18px}
+.tel{text-align:right;line-height:1.15}.tel small{display:block;font-size:12px;opacity:.85}.tel b{font-size:20px;font-weight:600}
+.btn{font-size:14px;background:var(--ink);color:#fff;padding:12px 20px;border-radius:2px;text-decoration:none}
+
+.copy{position:absolute;z-index:4;transition:opacity .5s}
+.full .copy{left:clamp(16px,6vw,90px);bottom:clamp(90px,13vh,140px);max-width:calc(100% - 32px)}
+.split .copy{left:clamp(16px,10.4vw,150px);top:50%;transform:translateY(-50%);width:min(500px,calc(50% - 32px))}
+.eyebrow{font-size:14px;color:#9a948c;margin-bottom:22px}
+.copy h1{font-weight:600;line-height:1.22;letter-spacing:-.01em}
+.full h1{font-size:clamp(28px,5vw,72px);text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.split h1{font-size:clamp(28px,3.8vw,54px);line-height:1.28}
+.copy h1 span{display:block;white-space:nowrap}
+.copy h1 em{font-style:normal;color:var(--gold-light)}
+.copy p{font-size:16px;line-height:1.75;color:#cfc9c1;margin-top:22px}
+.copy p+p{margin-top:14px}
+.acts{display:flex;align-items:center;gap:24px;margin-top:36px;flex-wrap:wrap}
+.call{display:inline-block;text-decoration:none;font-size:15px;padding:12px 22px;border-radius:2px;background:var(--gold);color:#1a1a1a}
+.full .call{background:#fff;color:#222;font-size:17px;padding:17px 32px}
+.call:hover{background:var(--gold-light)}
+.link{color:var(--gold-light);text-decoration:none;border-bottom:1px solid var(--gold-light);padding-bottom:3px;font-size:16px}
+.rise>*{opacity:0;transform:translateY(22px);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+.rise>*:nth-child(2){animation-delay:.1s}.rise>*:nth-child(3){animation-delay:.2s}.rise>*:nth-child(4){animation-delay:.3s}.rise>*:nth-child(5){animation-delay:.4s}
+@keyframes rise{to{opacity:1;transform:none}}
+.scroll{position:absolute;z-index:4;bottom:26px;font:12px/1 system-ui,sans-serif;letter-spacing:.3em;opacity:.85;transition:opacity .5s}
+.full .scroll{left:50%;transform:translateX(-50%);text-align:center}
+.split .scroll{left:clamp(16px,10.4vw,150px)}
+.scroll i{display:block;width:1px;height:46px;background:#fff;margin:12px auto 0 0;animation:drip 2s infinite}
+.full .scroll i{margin:12px auto 0}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.panel{position:fixed;z-index:10;right:16px;bottom:16px;background:var(--panel);color:#f3efe9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line);border-radius:14px;padding:14px;width:260px;font:13px/1.4 system-ui,-apple-system,sans-serif}
+.panel h2{font:600 13px/1 system-ui,sans-serif;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.panel h2 button{font:inherit;font-weight:500;font-size:12px;background:none;border:0;color:var(--gold-light);cursor:pointer;padding:4px 0}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-bottom:10px}
+.tabs button{font:inherit;font-size:12px;padding:8px 2px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:inherit;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:#f3efe9;color:#1a1a1a}
+.panel ol{list-style:none;padding:0;display:flex;flex-direction:column-reverse;gap:2px}
+.panel label{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer}
+.panel label:hover{background:rgba(255,255,255,.08)}
+.sw{width:30px;height:20px;border-radius:4px;flex:none;position:relative;overflow:hidden;
+  background:linear-gradient(45deg,#666 25%,transparent 25%,transparent 75%,#666 75%),linear-gradient(45deg,#666 25%,#444 25%,#444 75%,#666 75%);background-size:8px 8px;background-position:0 0,4px 4px}
+.sw::after{content:"";position:absolute;inset:0;background:var(--img) center/cover}
+.panel input{accent-color:var(--gold);margin:0}
+.row{display:flex;gap:6px;margin-top:10px}
+.row button{flex:1;font:inherit;font-size:12px;padding:9px 6px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:inherit;cursor:pointer}
+.row button[aria-pressed="true"]{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}
+.panel.min ol,.panel.min .row,.panel.min .tabs{display:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+
+.after{background:#f7f5f2;color:#222;padding:110px clamp(16px,6vw,90px);min-height:60vh}
+.after h2{font-size:clamp(24px,3vw,34px);margin-bottom:18px;font-weight:600}
+.after p{max-width:640px;font-size:17px;line-height:1.9;color:#4a4a4a}
+
+@media (max-width:860px){
+  .nav,.tel{display:none}
+  .split .photo{left:0;bottom:auto;height:52%}
+  .split .copy{left:16px;right:16px;width:auto;top:auto;bottom:96px;transform:none}
+  .split h1{font-size:30px}.copy p{font-size:15px}
+  .split .copy p:nth-of-type(2){display:none}
+  .split .scroll{display:none}
+  .full .copy{bottom:120px}
+  .panel{left:16px;right:16px;width:auto}
+}
+@media (prefers-reduced-motion:reduce){.layer,.stage{transition:none}.rise>*{animation:none;opacity:1;transform:none}.scroll i{animation:none}}
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <div class="photo"><div class="stage" id="stage"></div><div class="scrim"></div></div>
+  <header class="top">
+    <img src="logo.svg" alt="아이헤븐">
+    <nav class="nav" id="nav"></nav>
+    <div class="cta"><div class="tel"><small>24시 장례상담</small><b>1577-5474</b></div><a class="btn" href="#">예약하기</a></div>
+  </header>
+  <div class="copy rise" id="copy"></div>
+  <div class="scroll">SCROLL<i></i></div>
+</section>
+
+<section class="after">
+  <h2>레이어 구조 확인용 시안</h2>
+  <p>아이헤븐 홈페이지 네 화면의 첫 사진을 각각 여러 층으로 나눠 겹쳤습니다. 마우스를 움직이거나 아래로 내리면 층마다 다른 속도로 움직여 깊이감이 생깁니다. 오른쪽 아래 패널에서 화면을 바꾸고, 층을 하나씩 끄고 켜거나 ‘펼쳐 보기’로 층을 입체로 벌려 볼 수 있습니다.</p>
+</section>
+
+<aside class="panel" id="panel" aria-label="레이어">
+  <h2>레이어 <button id="min" type="button">접기</button></h2>
+  <div class="tabs" id="tabs"></div>
+  <ol id="list"></ol>
+  <div class="row">
+    <button type="button" id="explode" aria-pressed="false">펼쳐 보기</button>
+    <button type="button" id="motion" aria-pressed="true">움직임</button>
+  </div>
+</aside>
+
+<script>
+{
+const scenes = {
+  home: { tab:'첫 화면', nav:null, kind:'full', pos:'center 60%',
+    layers:[['1-sky','하늘',.02,'8%','10%'],['2-mountain','산 · 숲',.05,'62%','44%'],['3-ground','바닥',.08,'52%','88%'],['4-garden','정원 · 담장',.10,'74%','72%'],['5-building','건물 · 간판',.14,'4%','30%']],
+    copy:`<h1><span>가족이었던 아이의</span><span>마지막 산책길,</span><span><em>아이헤븐</em>이 함께합니다.</span></h1>
+      <div><a class="call" href="tel:15775474">24시 장례상담 1577-5474</a></div>` },
+  service: { tab:'장례서비스', nav:'장례서비스', kind:'split', pos:'58% center',
+    layers:[['1-wall','벽 · 예식대',.02,'10%','12%'],['2-pet','아이',.06,'30%','70%'],['3-people','장례지도사',.10,'10%','40%']],
+    copy:`<div class="eyebrow">아이헤븐 장례서비스</div>
+      <h1><span>아름다운 이별의</span><span>예식,</span><span>책임장례</span></h1>
+      <p>모든 장례 절차에 반려동물 장례지도사가 1:1로 배정되어, 보호자와 함께 마지막까지 정성껏 진행합니다.</p>
+      <p>100% 예약제로 운영되어 다른 가족과 겹치지 않는 독립적이고 여유로운 추모 시간을 드리며, 개별화장과 보호자 참관으로 모든 과정을 직접 지켜보실 수 있습니다.</p>
+      <div class="acts"><a class="call" href="tel:15775474">24시 장례상담 1577-5474</a><a class="link" href="#">장례비용 보기</a></div>` },
+  lucete: { tab:'루세떼', nav:'루세떼', kind:'split', pos:'30% center',
+    layers:[['1-fabric','배경 천',.02,'40%','10%'],['2-columns','석고 기둥 · 초',.05,'60%','24%'],['3-dog','강아지 조각',.09,'6%','34%'],['4-box','원목함 · 루세떼',.13,'40%','78%']],
+    copy:`<div class="eyebrow">특허 제10-1124873호</div>
+      <h1><span>추억을 담은</span><span>영원한 빛,</span><span>루세떼</span></h1>
+      <p>LUCETE는 스페인어로 "밝게 빛나라"라는 뜻입니다. 반려동물 유골분으로 만드는 순도 99.99%의 유골 보석화 서비스입니다.</p>
+      <p>단순한 스톤이 아닌 강도와 투명도를 갖춘 아름다운 보석으로, 전문가의 세공을 거쳐 반지와 목걸이에 담아 영원히 함께하실 수 있습니다.</p>
+      <div class="acts"><a class="call" href="tel:15775474">루세떼 상담 1577-5474</a><a class="link" href="#">비용 보기</a></div>` },
+  house: { tab:'헤븐 하우스', nav:'헤븐 하우스', kind:'split', pos:'72% center',
+    layers:[['1-room','실내 · 조명',.02,'50%','12%'],['2-shelves','안치단',.07,'8%','40%'],['3-table','테이블',.12,'56%','64%']],
+    copy:`<div class="eyebrow">아이헤븐 납골당</div>
+      <h1><span>언제든 만날 수</span><span>있는 안식처,</span><span>헤븐 하우스</span></h1>
+      <p>아이헤븐은 추억과 기억의 공간입니다. 사랑했던 반려동물과 함께한 순간들을 기억하고, 아름다운 추억과 행복했던 순간들이 되살아나는 공간을 마련하였습니다.</p>
+      <p>언제나 쾌적한 공간과 안락한 분위기로, 당신의 반려동물이 편히 쉴 수 있는 안식처가 될 것입니다.</p>
+      <div class="acts"><a class="call" href="tel:15775474">안치 상담 1577-5474</a><a class="link" href="#">비용 보기</a></div>` }
+};
+const navItems = ['장례서비스','장례비용','루세떼','헤븐 하우스','오시는 길'];
+const keys = Object.keys(scenes);
+const hero = document.getElementById('hero'), stage = document.getElementById('stage'), copy = document.getElementById('copy');
+const list = document.getElementById('list'), tabs = document.getElementById('tabs'), nav = document.getElementById('nav');
+const panel = document.getElementById('panel'), min = document.getElementById('min');
+const ex = document.getElementById('explode'), motionBtn = document.getElementById('motion');
+let layers = [];
+
+tabs.innerHTML = keys.map(k => `<button type="button" data-k="${k}">${scenes[k].tab}</button>`).join('');
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) location.hash = b.dataset.k; });
+nav.addEventListener('click', e => { const a = e.target.closest('a[data-k]'); if (a) { e.preventDefault(); location.hash = a.dataset.k; } });
+document.querySelector('.top img').addEventListener('click', () => location.hash = 'home');
+
+function show(k) {
+  if (!scenes[k]) k = 'home';
+  const s = scenes[k], n = s.layers.length;
+  hero.className = 'hero ' + s.kind;
+  ex.setAttribute('aria-pressed', 'false');
+  nav.innerHTML = navItems.map(t => {
+    const key = keys.find(x => scenes[x].nav === t);
+    return `<a ${key ? `data-k="${key}" href="#${key}"` : 'href="#"'} ${s.nav === t ? 'aria-current="page"' : ''}>${t}</a>`;
+  }).join('');
+  stage.innerHTML = s.layers.map(([f, name, d, x, y], i) =>
+    `<div class="layer" data-depth="${d}" data-z="${(i - (n - 1) / 2) * 180}" style="--pos:${s.pos};background-image:url(${k}/${f}.webp)"><span class="tag" style="left:${x};top:${y}">${i + 1} · ${name}</span></div>`).join('');
+  layers = [...stage.children];
+  list.innerHTML = s.layers.map(([f, name], i) =>
+    `<li><label><input type="checkbox" checked data-i="${i}"><span class="sw" style="--img:url(${k}/${f}.webp)"></span><span>${i + 1}. ${name}</span></label></li>`).join('');
+  copy.innerHTML = s.copy;
+  copy.classList.remove('rise'); void copy.offsetWidth; copy.classList.add('rise');
+  tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+}
+list.addEventListener('change', e => { const i = e.target.dataset.i; if (i != null) layers[i].style.opacity = e.target.checked ? 1 : 0; });
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let motion = !reduce, mx = 0, my = 0, tx = 0, ty = 0, sy = 0;
+motionBtn.setAttribute('aria-pressed', motion);
+motionBtn.onclick = () => { motion = !motion; motionBtn.setAttribute('aria-pressed', motion); if (!motion) apply(0, 0, 0); };
+addEventListener('pointermove', e => { mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2; }, {passive:true});
+addEventListener('scroll', () => { sy = scrollY; }, {passive:true});
+function apply(x, y, s) {
+  for (const el of layers) {
+    const d = parseFloat(el.dataset.depth);
+    el.style.transform = `translate3d(${-x * d * 260}px, ${-y * d * 140 + s * d * 2.2}px, 0) scale(${1 + d * .25})`;
+  }
+}
+function loop() {
+  if (hero.classList.contains('explode')) {
+    for (const el of layers) el.style.transform = `translateZ(${el.dataset.z}px)`;
+  } else if (motion) {
+    tx += (mx - tx) * .06; ty += (my - ty) * .06;
+    apply(tx, ty, Math.min(sy, innerHeight));
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+ex.onclick = () => { const on = hero.classList.toggle('explode'); ex.setAttribute('aria-pressed', on); if (on) scrollTo({top:0, behavior:'smooth'}); else if (!motion) apply(0, 0, 0); };
+if (matchMedia('(max-width:860px)').matches) { panel.classList.add('min'); min.textContent = '펼치기'; }
+min.onclick = () => { const m = panel.classList.toggle('min'); min.textContent = m ? '펼치기' : '접기'; };
+}
+</script>
+</body>
+</html>

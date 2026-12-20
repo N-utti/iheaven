@@ -1,0 +1,2 @@
+- [아이헤븐 법인 전환](iheaven-corporate-transition.md) — 배경, 폴더 구조, 다음 단계 문서(NEXT-STEPS.md) 위치
+- [저장소 3곳과 맥 이전](iheaven-repos-and-mac.md) — 운영·보존본·비공개 문서 저장소 위치, 2026-12-12 부터 맥에서 작업

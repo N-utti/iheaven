@@ -6,3 +6,4 @@ dist/
 .lane
 .lane-logs/
 .env
+cloner/
