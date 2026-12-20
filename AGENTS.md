@@ -21,7 +21,7 @@ bash scripts/lane.sh dev          # 화면 띄우기 (info = 주소 보기 · pr
 | … | … | … |
 | 9 | 4501 | 4502 |
 
-- main 폴더(`D:/dev-no2/iheaven/i-heaven-main`)와 그 기본 포트 4321 은 레인이 건드리지 않는다. main 폴더에서 `setup` 하면 거부된다(`LANE_NOT_IN_MAIN`).
+- main 폴더(`D:/dev-no2/iheaven`)와 그 기본 포트 4321 은 레인이 건드리지 않는다. main 폴더에서 `setup` 하면 거부된다(`LANE_NOT_IN_MAIN`).
 - DB 가 없어 DB 분리 단계는 없다. main 폴더에 `.env` 가 생기면 `setup` 이 그대로 복사한다.
 - 같은 번호를 두 레인에 주지 않는다(포트가 겹치면 astro 가 다음 번호로 넘어가 옆 레인 포트를 차지할 수 있다).
 - 스크립트를 고치면 `bash scripts/lane.test.sh` 를 돌린다.
