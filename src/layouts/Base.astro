@@ -60,9 +60,8 @@ const business = {
   <!-- 옛 사이트(iheaven.kr) 심볼 그대로, 건물 간판과 일치 -->
   <link rel="icon" href="favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 </head>
 <body>
   <header class="site-header">
@@ -73,6 +72,7 @@ const business = {
       <nav id="nav" class="nav" aria-label="주요 메뉴" onclick="if (event.target.closest('a')) { this.parentNode.parentNode.classList.remove('is-open'); document.querySelector('.nav-toggle').setAttribute('aria-expanded', 'false') }">
         <a href="service.html" aria-current={current('service')}>장례서비스</a>
         <a href="./#price">장례비용</a>
+        <a href="goods.html" aria-current={current('goods')}>장례용품</a>
         <a href="lucete.html" aria-current={current('lucete')}>루세떼</a>
         <a href="house.html" aria-current={current('house')}>헤븐 하우스</a>
         <a href="./#location">오시는 길</a>
@@ -295,7 +295,7 @@ const business = {
     --line: #e8e4de;
     --soft: #f7f5f2;
     --radius: 16px;
-    --serif: 'Noto Serif KR', 'AppleMyungjo', 'Batang', serif;
+    --serif: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; /* 2026-12-21 프리텐다드로 통일. 이름만 serif */
   }
   * { box-sizing: border-box; }
   /* 모바일에서 링크·버튼을 누를 때 생기는 회색 깜빡임을 사이트 전체에서 끔 (상속돼서 새 링크에도 적용) */

@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import { TEL } from '../site.js';
+import { goods } from '../goods.js';
+---
+<Base title="장례용품 안내 | 김해 반려동물 장례식장 아이헤븐" description="아이헤븐 장례용품 안내. 관과 요람, 수의, 유골함, 헤븐하우스 케이스와 액자의 재질 · 크기 · 금액을 공개합니다. 모든 금액은 부가세 별도입니다.">
+  <section class="section goods-head">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">COLLECTION</p>
+        <h1>장례용품 안내</h1>
+        <p>관과 수의, 유골함의 재질 · 크기 · 금액을 그대로 공개합니다. 모든 금액은 부가세 별도입니다.</p>
+      </div>
+      <nav class="goods-nav" aria-label="용품 종류">
+        {goods.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  {goods.map((g, gi) => (
+    <section class:list={['section', 'goods-group', { soft: gi % 2 === 0 }]} id={g.id}>
+      <div class="wrap">
+        <h2>{g.title}</h2>
+        {g.note && <p class="goods-note">{g.note}</p>}
+        <div class="goods-list">
+          {g.items.map((it) => (
+            <article class="good">
+              <div class="good-photos">
+                <img src={`images/goods/${it.id}-1.jpg`} alt={`${it.name} 사진`} width="880" height="608" loading="lazy" />
+                <img src={`images/goods/${it.id}-2.jpg`} alt={`${it.name} 다른 각도 사진`} width="880" height="608" loading="lazy" />
+              </div>
+              <div class="good-body">
+                <h3>{it.name}</h3>
+                <ul>{it.desc.map((d) => <li>{d}</li>)}</ul>
+                <dl>
+                  {it.size && <div><dt>크기</dt><dd>{it.size}</dd></div>}
+                  {it.color && <div><dt>색상</dt><dd>{it.color}</dd></div>}
+                  <div><dt>금액</dt><dd class="good-price">{it.price} <span>부가세 별도</span></dd></div>
+                </dl>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section goods-cta">
+    <div class="wrap">
+      <p>용품은 장례 상담 때 실물을 보고 고르실 수 있습니다.</p>
+      <a class="btn" href={`tel:${TEL}`}>24시 장례상담 {TEL}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* 목록 화면이라 Base 의 「구역 = 한 화면」 높이를 끈다 */
+  :global(main) > .section.goods-head, :global(main) > .section.goods-group, :global(main) > .section.goods-cta { min-height: 0; padding-block: clamp(48px, 7vh, 88px); }
+  :global(main) > .section.goods-head { padding-bottom: 0; }
+  .goods-head .section-head { margin-bottom: 28px; }
+  .goods-head h1 { font-size: clamp(28px, 3.4vw, 40px); }
+  .goods-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-bottom: 48px; }
+  .goods-nav a { padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; color: var(--ink); }
+  .goods-nav a:hover { border-color: var(--gold); color: var(--gold-deep); }
+  .goods-group h2 { font-size: clamp(24px, 2.6vw, 32px); text-align: center; }
+  .goods-note { text-align: center; color: var(--muted); margin: 8px 0 0; }
+  .goods-list { display: grid; gap: 28px; margin-top: 40px; }
+  .good { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(20px, 3vw, 44px); align-items: center; padding: clamp(16px, 2vw, 28px); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+  .good-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .good-photos img { width: 100%; height: auto; aspect-ratio: 13 / 9; object-fit: cover; border-radius: 8px; }
+  .good-body { display: grid; gap: 14px; }
+  .good h3 { font-size: 22px; }
+  .good ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; }
+  .good dl { margin: 0; display: grid; gap: 6px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; }
+  .good dl div { display: grid; grid-template-columns: 48px 1fr; gap: 12px; }
+  .good dt { color: var(--muted); }
+  .good dd { margin: 0; color: var(--ink); }
+  .good-price { font-weight: 700; color: var(--gold-deep); }
+  .good-price span { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 4px; white-space: nowrap; }
+  .goods-cta .wrap { display: grid; gap: 18px; justify-items: center; text-align: center; }
+  @media (max-width: 860px) {
+    .good { grid-template-columns: 1fr; }
+    .good h3 { font-size: 19px; }
+  }
+</style>
