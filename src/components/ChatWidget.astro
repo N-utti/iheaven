@@ -40,12 +40,13 @@ import { TEL } from '../site.js';
   const root = document.querySelector('[data-chat]'); if (!root) return;
   const $ = (s) => root.querySelector(s);
   const openBtn = $('.chat-open'), panel = $('.chat-panel'), list = $('.chat-list'), form = $('.chat-form'), error = $('.chat-error'), badge = $('.chat-badge'), contact = $('.chat-contact');
-  const API = '/api/chat', KEY = 'ih_chat', SEEN = 'ih_chat_seen';
+  const API = '/api/chat', KEY = 'ih_chat';
+  const seenKey = () => 'ih_chat_seen:' + (token || '').slice(0, 12); // 상담마다 따로 둔다(두 탭이 서로 다른 상담을 볼 때 섞이지 않게)
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
   let token = store.get(KEY), shown = new Set(), timer, busy = false, era = 0; // era: 대화를 지울 때마다 올린다 → 그 전에 보낸 요청의 늦은 응답을 버린다
   const endBtn = $('.chat-end'), welcome = list.firstElementChild, small = matchMedia('(max-width: 860px)');
   // 대화가 없는 상태로 되돌린다(끝냈거나 서버에 없는 대화)
-  function forget(keepDraft) { era++; const draft = form.body.value; form.reset(); if (keepDraft) form.body.value = draft; if (store.get(KEY) === token) { store.set(KEY, null); store.set(SEEN, null); } token = null; shown = new Set(); list.replaceChildren(welcome); contact.hidden = false; endBtn.hidden = true; badge.hidden = true; schedule(); }
+  function forget(keepDraft) { era++; const draft = form.body.value; form.reset(); if (keepDraft) form.body.value = draft; store.set(seenKey(), null); if (store.get(KEY) === token) store.set(KEY, null); token = null; shown = new Set(); list.replaceChildren(welcome); contact.hidden = false; endBtn.hidden = true; badge.hidden = true; schedule(); }
   const time = new Intl.DateTimeFormat('ko-KR', { hour: '2-digit', minute: '2-digit' });
 
   function add(m) { // 글은 textContent 로만 넣는다(받은 글을 HTML 로 풀지 않는다)
@@ -63,14 +64,15 @@ import { TEL } from '../site.js';
     const mine = era;
     let res; try { res = await call('/messages'); } catch { return; }
     if (mine !== era) return;
-    if (res.status === 404) { forget(true); return; } // 끝났거나 기한이 지난 대화면 새로 시작(쓰던 글은 남긴다)
+    if (res.status === 410) { forget(); return; } // 보호자가(다른 탭에서) 끝낸 상담: 쓰다 만 글까지 지운다
+    if (res.status === 404) { forget(true); return; } // 기한이 지난 대화: 새로 시작하되 쓰던 글은 남긴다
     if (!res.ok) return;
     const { messages } = await res.json();
     if (mine !== era) return;
     messages.forEach(add); contact.hidden = true; endBtn.hidden = false;
     const newest = messages.findLast((m) => m.from === 'staff')?.id ?? ''; // 개수가 아니라 마지막 답변이 무엇인지로 비교한다(오래된 글이 목록에서 빠져도 맞게)
-    if (isOpen()) store.set(SEEN, newest);
-    badge.hidden = isOpen() || !newest || newest === store.get(SEEN); // 창을 닫아 둔 사이 온 답변이 있으면 점 표시
+    if (isOpen()) store.set(seenKey(), newest);
+    badge.hidden = isOpen() || !newest || newest === store.get(seenKey()); // 창을 닫아 둔 사이 온 답변이 있으면 점 표시
     openBtn.setAttribute('aria-label', badge.hidden ? '상담' : '상담, 새 답변이 있습니다');
   }
   function schedule() { clearInterval(timer); if (token) timer = setInterval(() => { if (document.visibilityState === 'visible') load(); }, isOpen() ? 5000 : 30000); }
@@ -104,6 +106,7 @@ import { TEL } from '../site.js';
         : await call('/start', { method: 'POST', body: JSON.stringify({ body, name: form.name.value, phone: form.phone.value }) });
       const data = await res.json().catch(() => ({}));
       if (mine !== era) return; // 보내는 사이 다른 탭에서 상담을 끝냈다
+      if (res.status === 410 && token) { forget(); throw new Error('끝낸 상담입니다. 새로 문의해 주세요.'); }
       if (res.status === 404 && token) { forget(true); throw new Error('지난 대화가 끝나 새로 시작합니다. 「보내기」 를 한 번 더 눌러 주세요.'); }
       if (!res.ok) throw new Error(data.error || '보내지 못했습니다. 잠시 뒤에 다시 시도해 주세요.');
       if (data.token) { token = data.token; store.set(KEY, token); contact.hidden = true; form.name.value = form.phone.value = ''; }
@@ -115,7 +118,7 @@ import { TEL } from '../site.js';
   endBtn.addEventListener('click', async () => {
     if (busy) return; busy = true;
     error.hidden = true;
-    let done = false; try { const res = await call('/messages', { method: 'DELETE' }); done = res.ok || res.status === 404; } catch {}
+    let done = false; try { const res = await call('/messages', { method: 'DELETE' }); done = res.ok || res.status === 404 || res.status === 410; } catch {}
     busy = false;
     // 서버에서 끝내지 못했으면 지운 척하지 않는다(열쇠가 서버에 살아 있다)
     if (done) forget(); else { error.textContent = '상담을 끝내지 못했습니다. 잠시 뒤에 다시 눌러 주세요.'; error.hidden = false; }
