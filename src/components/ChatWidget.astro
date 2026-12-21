@@ -40,7 +40,6 @@ import { TEL, BOOKING, BUSAN_TEL, KAKAO, INSTAGRAM } from '../site.js';
         <p>연락처는 상담 답변에만 씁니다. <a href="privacy.html">개인정보 처리방침</a></p>
       </div>
       <p class="chat-error" role="alert" hidden></p>
-      <button type="button" class="chat-end" hidden>상담 끝내기 (이 기기에서 대화 지우기)</button>
       <div class="chat-send">
         <textarea name="body" rows="2" maxlength="1000" placeholder="문의 내용을 적어 주세요" aria-label="문의 내용" required></textarea>
         <button type="submit">보내기</button>
@@ -55,14 +54,13 @@ import { TEL, BOOKING, BUSAN_TEL, KAKAO, INSTAGRAM } from '../site.js';
   const root = document.querySelector('[data-chat]'); if (!root) return;
   const $ = (s) => root.querySelector(s);
   const openBtn = $('.chat-open'), panel = $('.chat-panel'), list = $('.chat-list'), form = $('.chat-form'), error = $('.chat-error'), badge = $('.chat-badge'), contact = $('.chat-contact');
-  const API = '/api/chat', KEY = 'ih_chat', ENDED = 'ih_chat_ended:'; // ENDED + 열쇠 앞 12자: 보호자가 끝낸 상담. 상담마다 따로 써서 다른 탭에 「끝냄」 을 직접 알린다(저장된 열쇠가 그 사이 다른 상담으로 바뀌어도 전달된다)
-  const endedKey = (t) => ENDED + t.slice(0, 12), markEnded = (t) => { if (t) store.set(endedKey(t), String(Date.now())); };
+  const API = '/api/chat', KEY = 'ih_chat';
   const seenKey = () => 'ih_chat_seen:' + (token || '').slice(0, 12); // 상담마다 따로 둔다(두 탭이 서로 다른 상담을 볼 때 섞이지 않게)
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
   let token = store.get(KEY), shown = new Set(), timer, busy = false, era = 0; // era: 대화를 지울 때마다 올린다 → 그 전에 보낸 요청의 늦은 응답을 버린다
-  const endBtn = $('.chat-end'), welcome = list.firstElementChild, small = matchMedia('(max-width: 860px)');
-  // 대화가 없는 상태로 되돌린다(끝냈거나 서버에 없는 대화)
-  function forget(keepDraft) { era++; const draft = form.body.value; form.reset(); if (keepDraft) form.body.value = draft; store.set(seenKey(), null); if (store.get(KEY) === token) store.set(KEY, null); token = null; shown = new Set(); list.replaceChildren(welcome); contact.hidden = false; endBtn.hidden = true; badge.hidden = true; schedule(); }
+  const welcome = list.firstElementChild, small = matchMedia('(max-width: 860px)');
+  // 대화가 없는 상태로 되돌린다(기한이 지났거나 서버에 없는 대화). 쓰던 글은 남긴다
+  function forget() { era++; store.set(seenKey(), null); if (store.get(KEY) === token) store.set(KEY, null); token = null; shown = new Set(); list.replaceChildren(welcome); contact.hidden = false; badge.hidden = true; schedule(); }
   const time = new Intl.DateTimeFormat('ko-KR', { hour: '2-digit', minute: '2-digit' });
 
   function add(m) { // 글은 textContent 로만 넣는다(받은 글을 HTML 로 풀지 않는다)
@@ -80,12 +78,11 @@ import { TEL, BOOKING, BUSAN_TEL, KAKAO, INSTAGRAM } from '../site.js';
     const mine = era;
     let res; try { res = await call('/messages'); } catch { return; }
     if (mine !== era) return;
-    if (res.status === 410) { markEnded(token); forget(); return; } // 보호자가(다른 탭에서) 끝낸 상담: 쓰다 만 글까지 지운다
-    if (res.status === 404) { forget(true); return; } // 기한이 지난 대화: 새로 시작하되 쓰던 글은 남긴다
+    if (res.status === 404) { forget(); return; } // 기한이 지난 대화: 새로 시작한다
     if (!res.ok) return;
     const { messages } = await res.json();
     if (mine !== era) return;
-    messages.forEach(add); contact.hidden = true; endBtn.hidden = false;
+    messages.forEach(add); contact.hidden = true;
     const newest = messages.findLast((m) => m.from === 'staff')?.id ?? ''; // 개수가 아니라 마지막 답변이 무엇인지로 비교한다(오래된 글이 목록에서 빠져도 맞게)
     if (isOpen()) store.set(seenKey(), newest);
     badge.hidden = isOpen() || !newest || newest === store.get(seenKey()); // 창을 닫아 둔 사이 온 답변이 있으면 점 표시
@@ -98,15 +95,8 @@ import { TEL, BOOKING, BUSAN_TEL, KAKAO, INSTAGRAM } from '../site.js';
     for (const el of document.body.children) if (el !== root && !['SCRIPT', 'STYLE'].includes(el.tagName)) el.inert = modal;
   }
   small.addEventListener('change', cover);
-  // 다른 탭이 이 상담의 열쇠를 지웠다. 서버에 묻지 않고 바로 판단한다(통신이 끊겨 있어도 끝낸 상담이 남지 않게):
-  // 끝냄 표시가 있으면 전부 지우고, 없으면 기한이 지난 것이라 쓰던 글은 남긴다
-  addEventListener('storage', (e) => {
-    if (!token) return;
-    if (e.key === endedKey(token) && e.newValue) forget(); // 다른 탭이 이 상담을 끝냈다: 전부 지운다
-    else if (e.key === KEY && !e.newValue && e.oldValue === token) forget(true); // 다른 탭이 기한 지남을 알아챘다: 쓰던 글은 남긴다(끝냄이면 위 신호가 먼저 온다)
-  });
-  // 하루 지난 끝냄 표시는 치운다
-  try { for (const k of Object.keys(localStorage)) if (k.startsWith(ENDED) && Date.now() - Number(localStorage.getItem(k)) > 864e5) localStorage.removeItem(k); } catch {}
+  // 다른 탭이 이 상담의 열쇠를 지웠다(기한 지남을 먼저 알아챘다): 이 탭도 새로 시작한다
+  addEventListener('storage', (e) => { if (token && e.key === KEY && !e.newValue && e.oldValue === token) forget(); });
   function toggle(open) {
     panel.hidden = !open; openBtn.setAttribute('aria-expanded', String(open)); root.classList.toggle('is-open', open);
     cover();
@@ -130,32 +120,17 @@ import { TEL, BOOKING, BUSAN_TEL, KAKAO, INSTAGRAM } from '../site.js';
       const res = token ? await call('/messages', { method: 'POST', body: JSON.stringify({ body }) })
         : await call('/start', { method: 'POST', body: JSON.stringify({ body, name: form.name.value, phone: form.phone.value }) });
       const data = await res.json().catch(() => ({}));
-      if (mine !== era) return; // 보내는 사이 다른 탭에서 상담을 끝냈다
-      if (res.status === 410 && token) { markEnded(token); forget(); throw new Error('끝낸 상담입니다. 새로 문의해 주세요.'); }
-      if (res.status === 404 && token) { forget(true); throw new Error('지난 대화가 끝나 새로 시작합니다. 「보내기」 를 한 번 더 눌러 주세요.'); }
+      if (mine !== era) return; // 보내는 사이 이 대화가 잊혔다(다른 탭이 기한 지남을 알아챘다)
+      if (res.status === 404 && token) { forget(); throw new Error('지난 대화가 끝나 새로 시작합니다. 「보내기」 를 한 번 더 눌러 주세요.'); }
       if (!res.ok) throw new Error(data.error || '보내지 못했습니다. 잠시 뒤에 다시 시도해 주세요.');
       if (data.token) { token = data.token; store.set(KEY, token); contact.hidden = true; form.name.value = form.phone.value = ''; }
-      endBtn.hidden = false; add(data.message); schedule();
+      add(data.message); schedule();
       if (form.body.value === typed) form.body.value = ''; // 보내는 동안 이어 쓴 글은 지우지 않는다
     } catch (err) { error.textContent = err instanceof TypeError ? '연결이 원활하지 않습니다. 급하시면 전화로 연락해 주세요.' : err.message; error.hidden = false; }
     finally { btn.disabled = false; busy = false; form.body.focus(); }
   });
-  endBtn.addEventListener('click', async () => {
-    if (busy) return; busy = true;
-    error.hidden = true;
-    // 끝내기를 누른 순간 쓰다 만 글을 지우고, 응답이 올 때까지 입력을 잠근다(그 사이 쓴 글이 어느 상담 것인지 모호해지지 않게)
-    const lock = (on) => { for (const el of form.elements) el.disabled = on; };
-    form.reset(); lock(true);
-    const mine = token; // 기다리는 사이 다른 탭 신호로 token 이 바뀌어도 끝낸 것은 이 상담이다
-    let done = false; try { const res = await call('/messages', { method: 'DELETE' }); done = res.ok || res.status === 404 || res.status === 410; } catch {}
-    busy = false; lock(false);
-    // 서버에서 끝내지 못했으면 지운 척하지 않는다(열쇠가 서버에 살아 있다)
-    // 기다리는 사이 이 상담이 이미 잊혔으면(기한 지남 404 가 먼저 옴) 화면은 그대로 둔다
-    if (token !== mine) { if (done) markEnded(mine); } else if (done) { markEnded(mine); forget(); } else { error.textContent = '상담을 끝내지 못했습니다. 잠시 뒤에 다시 눌러 주세요.'; error.hidden = false; }
-    form.body.focus();
-  });
 
-  if (token) { contact.hidden = true; endBtn.hidden = false; load(); schedule(); }
+  if (token) { contact.hidden = true; load(); schedule(); }
 })();
 </script>
 
@@ -216,8 +191,6 @@ import { TEL, BOOKING, BUSAN_TEL, KAKAO, INSTAGRAM } from '../site.js';
   .chat-form textarea { resize: none; }
   .chat-form input:focus, .chat-form textarea:focus { outline: 2px solid var(--gold); outline-offset: 0; border-color: transparent; }
   .chat-error { margin-bottom: 8px; font-size: 13px; color: #b3261e; }
-  .chat-end { display: block; margin: 0 0 8px auto; padding: 0; border: 0; background: none; font: inherit; font-size: 12px; color: var(--muted); text-decoration: underline; cursor: pointer; }
-  .chat-end[hidden] { display: none; }
   .chat-send { display: flex; gap: 8px; align-items: stretch; }
   .chat-send button { flex: none; padding: 0 16px; border: 0; border-radius: 10px; background: var(--gold-deep); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
   .chat-send button:hover { background: var(--brand); }
