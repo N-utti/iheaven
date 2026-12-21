@@ -45,7 +45,7 @@ import { TEL } from '../site.js';
   let token = store.get(KEY), shown = new Set(), timer, busy = false, era = 0; // era: 대화를 지울 때마다 올린다 → 그 전에 보낸 요청의 늦은 응답을 버린다
   const endBtn = $('.chat-end'), welcome = list.firstElementChild, small = matchMedia('(max-width: 860px)');
   // 대화가 없는 상태로 되돌린다(끝냈거나 서버에 없는 대화)
-  function forget() { era++; form.reset(); token = null; store.set(KEY, null); store.set(SEEN, null); shown = new Set(); list.replaceChildren(welcome); contact.hidden = false; endBtn.hidden = true; badge.hidden = true; schedule(); }
+  function forget(keepDraft) { era++; const draft = form.body.value; form.reset(); if (keepDraft) form.body.value = draft; if (store.get(KEY) === token) { store.set(KEY, null); store.set(SEEN, null); } token = null; shown = new Set(); list.replaceChildren(welcome); contact.hidden = false; endBtn.hidden = true; badge.hidden = true; schedule(); }
   const time = new Intl.DateTimeFormat('ko-KR', { hour: '2-digit', minute: '2-digit' });
 
   function add(m) { // 글은 textContent 로만 넣는다(받은 글을 HTML 로 풀지 않는다)
@@ -63,7 +63,7 @@ import { TEL } from '../site.js';
     const mine = era;
     let res; try { res = await call('/messages'); } catch { return; }
     if (mine !== era) return;
-    if (res.status === 404) { forget(); return; } // 끝났거나 기한이 지난 대화면 새로 시작
+    if (res.status === 404) { forget(true); return; } // 끝났거나 기한이 지난 대화면 새로 시작(쓰던 글은 남긴다)
     if (!res.ok) return;
     const { messages } = await res.json();
     if (mine !== era) return;
@@ -81,7 +81,7 @@ import { TEL } from '../site.js';
   }
   small.addEventListener('change', cover);
   // 다른 탭에서 상담을 끝냈으면 이 탭의 대화도 바로 지운다
-  addEventListener('storage', (e) => { if (e.key === KEY && !e.newValue && token) forget(); });
+  addEventListener('storage', (e) => { if (e.key === KEY && !e.newValue && token && e.oldValue === token) forget(); }); // 이 탭이 보던 바로 그 상담일 때만
   function toggle(open) {
     panel.hidden = !open; openBtn.setAttribute('aria-expanded', String(open)); root.classList.toggle('is-open', open);
     cover();
@@ -104,7 +104,7 @@ import { TEL } from '../site.js';
         : await call('/start', { method: 'POST', body: JSON.stringify({ body, name: form.name.value, phone: form.phone.value }) });
       const data = await res.json().catch(() => ({}));
       if (mine !== era) return; // 보내는 사이 다른 탭에서 상담을 끝냈다
-      if (res.status === 404 && token) { forget(); throw new Error('지난 대화가 끝나 새로 시작합니다. 다시 보내 주세요.'); }
+      if (res.status === 404 && token) { forget(true); throw new Error('지난 대화가 끝나 새로 시작합니다. 「보내기」 를 한 번 더 눌러 주세요.'); }
       if (!res.ok) throw new Error(data.error || '보내지 못했습니다. 잠시 뒤에 다시 시도해 주세요.');
       if (data.token) { token = data.token; store.set(KEY, token); contact.hidden = true; form.name.value = form.phone.value = ''; }
       endBtn.hidden = false; add(data.message); schedule();
