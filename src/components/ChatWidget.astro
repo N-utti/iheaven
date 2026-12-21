@@ -60,7 +60,7 @@ import { TEL, BOOKING, BUSAN_TEL, KAKAO, INSTAGRAM } from '../site.js';
   let token = store.get(KEY), shown = new Set(), timer, busy = false, era = 0; // era: 대화를 지울 때마다 올린다 → 그 전에 보낸 요청의 늦은 응답을 버린다
   const welcome = list.firstElementChild, small = matchMedia('(max-width: 860px)');
   // 대화가 없는 상태로 되돌린다(기한이 지났거나 서버에 없는 대화). 쓰던 글은 남긴다
-  function forget() { era++; store.set(seenKey(), null); if (store.get(KEY) === token) store.set(KEY, null); token = null; shown = new Set(); list.replaceChildren(welcome); contact.hidden = false; badge.hidden = true; schedule(); }
+  function forget() { era++; store.set(seenKey(), null); if (store.get(KEY) === token) store.set(KEY, null); token = null; shown = new Set(); list.replaceChildren(welcome); contact.hidden = false; badge.hidden = true; openBtn.setAttribute('aria-label', '상담'); schedule(); }
   const time = new Intl.DateTimeFormat('ko-KR', { hour: '2-digit', minute: '2-digit' });
 
   function add(m) { // 글은 textContent 로만 넣는다(받은 글을 HTML 로 풀지 않는다)
@@ -96,7 +96,8 @@ import { TEL, BOOKING, BUSAN_TEL, KAKAO, INSTAGRAM } from '../site.js';
   }
   small.addEventListener('change', cover);
   // 다른 탭이 이 상담의 열쇠를 지웠다(기한 지남을 먼저 알아챘다): 이 탭도 새로 시작한다
-  addEventListener('storage', (e) => { if (token && e.key === KEY && !e.newValue && e.oldValue === token) forget(); });
+  // key 가 null 이면 저장 데이터를 통째로 지운 것(localStorage.clear · 브라우저의 사이트 데이터 삭제)
+  addEventListener('storage', (e) => { if (token && !store.get(KEY) && (e.key === null || (e.key === KEY && e.oldValue === token))) forget(); });
   function toggle(open) {
     panel.hidden = !open; openBtn.setAttribute('aria-expanded', String(open)); root.classList.toggle('is-open', open);
     cover();
@@ -160,8 +161,10 @@ import { TEL, BOOKING, BUSAN_TEL, KAKAO, INSTAGRAM } from '../site.js';
   .chat-hours-btn svg { opacity: .7; transition: transform .2s; }
   .chat-hours-btn[aria-expanded="true"] svg { transform: rotate(90deg); }
   .chat-hours-btn:focus-visible, .chat-other a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-  .chat-hours { margin: 0; padding: 12px 22px; background: var(--brand-deep); color: #fff; font-size: 13px; }
+  .chat-hours { flex-shrink: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 12px 22px; background: var(--brand-deep); color: #fff; font-size: 13px; }
   .chat-hours[hidden] { display: none; }
+  .chat-head, .chat-other, .chat-form { flex-shrink: 0; }
+  @media (max-height: 700px) { .chat-head { min-height: 0; } } /* 낮은 화면: 사진 칸을 줄여 입력칸이 잘리지 않게 */
   .chat-hours div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
   .chat-hours dt { color: rgba(255,255,255,.75); }
   .chat-hours dd { margin: 0; }
