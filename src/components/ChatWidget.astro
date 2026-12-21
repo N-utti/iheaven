@@ -1,0 +1,142 @@
+---
+// 홈페이지 상담 창. 대화는 관리자 서버(/api/chat, nginx 가 넘겨줌)에 저장되고 직원은 관리자 「상담」 화면에서 답한다
+import { TEL } from '../site.js';
+---
+<div class="chat" data-chat>
+  <button type="button" class="chat-open" aria-expanded="false" aria-controls="chat-panel">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.4 4.7 3.7 6.2L5 21l4.3-2.3c.9.2 1.8.3 2.7.3 5.5 0 10-3.6 10-8s-4.500-8-10-8z"/></svg>
+    <span>상담</span>
+    <i class="chat-badge" hidden aria-hidden="true"></i>
+  </button>
+  <section id="chat-panel" class="chat-panel" role="dialog" aria-label="아이헤븐 상담" hidden>
+    <header class="chat-head">
+      <div>
+        <strong>아이헤븐 상담</strong>
+        <span>전화는 24시간 받습니다 · <a href={`tel:${TEL}`}>{TEL}</a></span>
+      </div>
+      <button type="button" class="chat-close" aria-label="상담 창 닫기">×</button>
+    </header>
+    <ol class="chat-list" aria-live="polite" aria-label="대화">
+      <li class="chat-msg is-staff"><p>장례 준비부터 비용까지, 미리 물어보셔도 됩니다. 작은 질문도 편하게 남겨 주세요.</p><small>확인하는 대로 답변드립니다. 급하시면 전화 주세요.</small></li>
+    </ol>
+    <form class="chat-form" novalidate>
+      <div class="chat-contact">
+        <input name="name" maxlength="30" placeholder="이름 (선택)" aria-label="이름 (선택)" autocomplete="name" />
+        <input name="phone" maxlength="20" inputmode="tel" placeholder="연락처 (선택)" aria-label="연락처 (선택)" autocomplete="tel" />
+        <p>연락처는 상담 답변에만 씁니다. <a href="privacy.html">개인정보 처리방침</a></p>
+      </div>
+      <p class="chat-error" role="alert" hidden></p>
+      <div class="chat-send">
+        <textarea name="body" rows="2" maxlength="1000" placeholder="문의 내용을 적어 주세요" aria-label="문의 내용" required></textarea>
+        <button type="submit">보내기</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script is:inline>
+(() => {
+  const root = document.querySelector('[data-chat]'); if (!root) return;
+  const $ = (s) => root.querySelector(s);
+  const openBtn = $('.chat-open'), panel = $('.chat-panel'), list = $('.chat-list'), form = $('.chat-form'), error = $('.chat-error'), badge = $('.chat-badge'), contact = $('.chat-contact');
+  const API = '/api/chat', KEY = 'ih_chat', SEEN = 'ih_chat_seen';
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
+  let token = store.get(KEY), shown = new Set(), timer;
+  const time = new Intl.DateTimeFormat('ko-KR', { hour: '2-digit', minute: '2-digit' });
+
+  function add(m) { // 글은 textContent 로만 넣는다(받은 글을 HTML 로 풀지 않는다)
+    if (shown.has(m.id)) return; shown.add(m.id);
+    const li = document.createElement('li'), p = document.createElement('p'), s = document.createElement('small');
+    li.className = 'chat-msg ' + (m.from === 'staff' ? 'is-staff' : 'is-me');
+    p.textContent = m.body; s.textContent = (m.from === 'staff' ? '아이헤븐 · ' : '') + time.format(new Date(m.at));
+    li.append(p, s); list.append(li); list.scrollTop = list.scrollHeight;
+  }
+  const call = (path, init = {}) => fetch(API + path, { ...init, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) } });
+  const isOpen = () => !panel.hidden;
+
+  async function load() {
+    if (!token) return;
+    let res; try { res = await call('/messages'); } catch { return; }
+    if (res.status === 404) { token = null; store.set(KEY, null); contact.hidden = false; return; } // 서버에 없는 대화면 새로 시작
+    if (!res.ok) return;
+    const { messages } = await res.json();
+    messages.forEach(add); contact.hidden = true;
+    const staff = messages.filter((m) => m.from === 'staff').length;
+    if (isOpen()) store.set(SEEN, String(staff));
+    badge.hidden = isOpen() || staff <= Number(store.get(SEEN) || 0); // 창을 닫아 둔 사이 온 답변이 있으면 점 표시
+    openBtn.setAttribute('aria-label', badge.hidden ? '상담' : '상담, 새 답변이 있습니다');
+  }
+  function schedule() { clearInterval(timer); if (token) timer = setInterval(() => { if (document.visibilityState === 'visible') load(); }, isOpen() ? 5000 : 30000); }
+  function toggle(open) {
+    panel.hidden = !open; openBtn.setAttribute('aria-expanded', String(open)); root.classList.toggle('is-open', open);
+    if (open) { load(); form.body.focus(); } else openBtn.focus();
+    schedule();
+  }
+  openBtn.addEventListener('click', () => toggle(!isOpen()));
+  $('.chat-close').addEventListener('click', () => toggle(false));
+  root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) toggle(false); });
+  form.body.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); error.hidden = true;
+    const body = form.body.value.trim(); if (!body) return;
+    const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
+    try {
+      const res = token ? await call('/messages', { method: 'POST', body: JSON.stringify({ body }) })
+        : await call('/start', { method: 'POST', body: JSON.stringify({ body, name: form.name.value, phone: form.phone.value }) });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 404 && token) { token = null; store.set(KEY, null); contact.hidden = false; throw new Error('대화가 끝나 새로 시작합니다. 다시 보내 주세요.'); }
+      if (!res.ok) throw new Error(data.error || '보내지 못했습니다. 잠시 뒤에 다시 시도해 주세요.');
+      if (data.token) { token = data.token; store.set(KEY, token); contact.hidden = true; }
+      add(data.message); form.body.value = ''; schedule();
+    } catch (err) { error.textContent = err instanceof TypeError ? '연결이 원활하지 않습니다. 급하시면 전화로 연락해 주세요.' : err.message; error.hidden = false; }
+    finally { btn.disabled = false; form.body.focus(); }
+  });
+
+  if (token) { contact.hidden = true; load(); schedule(); }
+})();
+</script>
+
+<style is:global>
+  .chat { --chat-bottom: 24px; transition: bottom .3s; position: fixed; right: 20px; bottom: var(--chat-bottom); z-index: 40; font-size: 15px; line-height: 1.5; }
+  .chat-open { position: relative; display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 20px; border: 0; border-radius: 26px; background: var(--brand); color: #fff; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.22); }
+  .chat-open:hover { background: var(--brand-deep); }
+  .chat-open:focus-visible, .chat-close:focus-visible, .chat-send button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .chat-badge { position: absolute; top: 2px; right: 2px; width: 12px; height: 12px; border-radius: 50%; background: #d43c3c; border: 2px solid #fff; }
+  .chat.is-open .chat-open { display: none; }
+  .chat-panel { display: flex; flex-direction: column; width: 360px; height: min(560px, calc(100dvh - 48px)); background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.24); }
+  .chat-panel[hidden] { display: none; }
+  .chat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 16px 14px 20px; background: var(--brand); color: #fff; }
+  .chat-head strong { display: block; font-size: 17px; }
+  .chat-head span { font-size: 13px; color: rgba(255,255,255,.8); }
+  .chat-head a { color: var(--gold-light); text-decoration: underline; }
+  .chat-close { width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+  .chat-close:hover { background: rgba(255,255,255,.14); }
+  .chat-list { flex: 1; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 16px; list-style: none; overflow-y: auto; background: var(--soft); }
+  .chat-msg { max-width: 84%; padding: 9px 12px; border-radius: 14px; }
+  .chat-msg p { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+  .chat-msg small { display: block; margin-top: 3px; font-size: 11px; opacity: .7; }
+  .chat-msg.is-staff { align-self: flex-start; background: #fff; color: var(--ink); border: 1px solid var(--line); border-top-left-radius: 4px; }
+  .chat-msg.is-me { align-self: flex-end; background: var(--brand); color: #fff; border-top-right-radius: 4px; }
+  .chat-form { padding: 12px; border-top: 1px solid var(--line); }
+  .chat-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .chat-contact[hidden] { display: none; }
+  .chat-contact p { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
+  .chat-contact a { text-decoration: underline; }
+  .chat-form input, .chat-form textarea { width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; font: inherit; color: var(--ink); background: #fff; }
+  .chat-form textarea { resize: none; }
+  .chat-form input:focus, .chat-form textarea:focus { outline: 2px solid var(--gold); outline-offset: 0; border-color: transparent; }
+  .chat-error { margin-bottom: 8px; font-size: 13px; color: #b3261e; }
+  .chat-send { display: flex; gap: 8px; align-items: stretch; }
+  .chat-send button { flex: none; padding: 0 16px; border: 0; border-radius: 10px; background: var(--gold-deep); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .chat-send button:hover { background: var(--brand); }
+  .chat-send button:disabled { opacity: .5; cursor: default; }
+  @media (max-width: 860px) {
+    .chat { --chat-bottom: calc(70px + env(safe-area-inset-bottom)); right: 14px; } /* 아래 전화 · 예약 띠(58px) 위에 */
+    .mobile-bar.is-top ~ .chat { --chat-bottom: 14px; } /* 맨 위에서는 띠가 숨어 있다: 내려서 첫 화면의 전화 단추를 가리지 않게 */
+    .chat.is-open { inset: 0; z-index: 60; }
+    .chat-panel { width: 100%; height: 100dvh; border-radius: 0; }
+    .chat-form input, .chat-form textarea { font-size: 16px; } /* 아이폰이 입력 때 화면을 확대하지 않게 */
+  }
+  @media print { .chat { display: none; } }
+</style>
