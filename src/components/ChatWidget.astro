@@ -65,17 +65,23 @@ import { TEL } from '../site.js';
     if (!res.ok) return;
     const { messages } = await res.json();
     messages.forEach(add); contact.hidden = true; endBtn.hidden = false;
-    const staff = messages.filter((m) => m.from === 'staff').length;
-    if (isOpen()) store.set(SEEN, String(staff));
-    badge.hidden = isOpen() || staff <= Number(store.get(SEEN) || 0); // 창을 닫아 둔 사이 온 답변이 있으면 점 표시
+    const newest = messages.findLast((m) => m.from === 'staff')?.id ?? ''; // 개수가 아니라 마지막 답변이 무엇인지로 비교한다(오래된 글이 목록에서 빠져도 맞게)
+    if (isOpen()) store.set(SEEN, newest);
+    badge.hidden = isOpen() || !newest || newest === store.get(SEEN); // 창을 닫아 둔 사이 온 답변이 있으면 점 표시
     openBtn.setAttribute('aria-label', badge.hidden ? '상담' : '상담, 새 답변이 있습니다');
   }
   function schedule() { clearInterval(timer); if (token) timer = setInterval(() => { if (document.visibilityState === 'visible') load(); }, isOpen() ? 5000 : 30000); }
+  // 휴대폰 폭에서는 창이 화면을 다 덮는다: 가려진 뒤쪽으로 초점이 빠지지 않게 막는다(열린 채 화면 폭이 바뀌어도 다시 맞춘다)
+  function cover() {
+    const modal = isOpen() && small.matches; panel.setAttribute('aria-modal', String(modal));
+    for (const el of document.body.children) if (el !== root && !['SCRIPT', 'STYLE'].includes(el.tagName)) el.inert = modal;
+  }
+  small.addEventListener('change', cover);
+  // 다른 탭에서 상담을 끝냈으면 이 탭의 대화도 바로 지운다
+  addEventListener('storage', (e) => { if (e.key === KEY && !e.newValue && token) forget(); });
   function toggle(open) {
     panel.hidden = !open; openBtn.setAttribute('aria-expanded', String(open)); root.classList.toggle('is-open', open);
-    // 휴대폰에서는 창이 화면을 다 덮는다: 가려진 뒤쪽으로 초점이 빠지지 않게 막는다
-    const modal = open && small.matches; panel.setAttribute('aria-modal', String(modal));
-    for (const el of document.body.children) if (el !== root && !['SCRIPT', 'STYLE'].includes(el.tagName)) el.inert = modal;
+    cover();
     if (open) { load(); form.body.focus(); } else openBtn.focus();
     schedule();
   }
@@ -103,8 +109,12 @@ import { TEL } from '../site.js';
   });
   endBtn.addEventListener('click', async () => {
     if (busy) return; busy = true;
-    try { await call('/messages', { method: 'DELETE' }); } catch {} // 연결이 안 돼도 이 기기에서는 지운다
-    busy = false; forget(); form.body.focus();
+    error.hidden = true;
+    let done = false; try { const res = await call('/messages', { method: 'DELETE' }); done = res.ok || res.status === 404; } catch {}
+    busy = false;
+    // 서버에서 끝내지 못했으면 지운 척하지 않는다(열쇠가 서버에 살아 있다)
+    if (done) forget(); else { error.textContent = '상담을 끝내지 못했습니다. 잠시 뒤에 다시 눌러 주세요.'; error.hidden = false; }
+    form.body.focus();
   });
 
   if (token) { contact.hidden = true; endBtn.hidden = false; load(); schedule(); }
