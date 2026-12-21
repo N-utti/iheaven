@@ -126,12 +126,13 @@ import { TEL } from '../site.js';
   endBtn.addEventListener('click', async () => {
     if (busy) return; busy = true;
     error.hidden = true;
+    form.reset(); // 끝내기를 누른 순간 쓰다 만 글을 지운다(응답 순서 · 실패와 무관하게). 그 뒤에 새로 쓴 글은 건드리지 않는다
     const mine = token; // 기다리는 사이 다른 탭 신호로 token 이 바뀌어도 끝낸 것은 이 상담이다
     let done = false; try { const res = await call('/messages', { method: 'DELETE' }); done = res.ok || res.status === 404 || res.status === 410; } catch {}
     busy = false;
     // 서버에서 끝내지 못했으면 지운 척하지 않는다(열쇠가 서버에 살아 있다)
-    // 기다리는 사이 이 상담이 이미 잊혔으면(기한 지남 404 가 먼저 옴) 끝내기를 누른 뜻대로 남겨 둔 글도 지운다
-    if (token !== mine) { form.reset(); if (done) markEnded(mine); } else if (done) { markEnded(mine); forget(); } else { error.textContent = '상담을 끝내지 못했습니다. 잠시 뒤에 다시 눌러 주세요.'; error.hidden = false; }
+    // 기다리는 사이 이 상담이 이미 잊혔으면(기한 지남 404 가 먼저 옴) 화면은 그대로 둔다
+    if (token !== mine) { if (done) markEnded(mine); } else if (done) { markEnded(mine); forget(); } else { error.textContent = '상담을 끝내지 못했습니다. 잠시 뒤에 다시 눌러 주세요.'; error.hidden = false; }
     form.body.focus();
   });
 
