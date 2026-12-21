@@ -82,8 +82,8 @@ import { TEL } from '../site.js';
     for (const el of document.body.children) if (el !== root && !['SCRIPT', 'STYLE'].includes(el.tagName)) el.inert = modal;
   }
   small.addEventListener('change', cover);
-  // 다른 탭에서 상담을 끝냈으면 이 탭의 대화도 바로 지운다
-  addEventListener('storage', (e) => { if (e.key === KEY && !e.newValue && token && e.oldValue === token) forget(); }); // 이 탭이 보던 바로 그 상담일 때만
+  // 다른 탭이 이 상담의 열쇠를 지웠다: 끝낸 것인지(410 → 전부 지움) 기한이 지난 것인지(404 → 쓰던 글은 남김) 서버에 바로 물어본다
+  addEventListener('storage', (e) => { if (e.key === KEY && !e.newValue && token && e.oldValue === token) load(); });
   function toggle(open) {
     panel.hidden = !open; openBtn.setAttribute('aria-expanded', String(open)); root.classList.toggle('is-open', open);
     cover();
