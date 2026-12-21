@@ -42,10 +42,10 @@ import { TEL } from '../site.js';
   const openBtn = $('.chat-open'), panel = $('.chat-panel'), list = $('.chat-list'), form = $('.chat-form'), error = $('.chat-error'), badge = $('.chat-badge'), contact = $('.chat-contact');
   const API = '/api/chat', KEY = 'ih_chat', SEEN = 'ih_chat_seen';
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
-  let token = store.get(KEY), shown = new Set(), timer, busy = false;
+  let token = store.get(KEY), shown = new Set(), timer, busy = false, era = 0; // era: 대화를 지울 때마다 올린다 → 그 전에 보낸 요청의 늦은 응답을 버린다
   const endBtn = $('.chat-end'), welcome = list.firstElementChild, small = matchMedia('(max-width: 860px)');
   // 대화가 없는 상태로 되돌린다(끝냈거나 서버에 없는 대화)
-  function forget() { token = null; store.set(KEY, null); store.set(SEEN, null); shown = new Set(); list.replaceChildren(welcome); contact.hidden = false; endBtn.hidden = true; badge.hidden = true; schedule(); }
+  function forget() { era++; form.reset(); token = null; store.set(KEY, null); store.set(SEEN, null); shown = new Set(); list.replaceChildren(welcome); contact.hidden = false; endBtn.hidden = true; badge.hidden = true; schedule(); }
   const time = new Intl.DateTimeFormat('ko-KR', { hour: '2-digit', minute: '2-digit' });
 
   function add(m) { // 글은 textContent 로만 넣는다(받은 글을 HTML 로 풀지 않는다)
@@ -60,10 +60,13 @@ import { TEL } from '../site.js';
 
   async function load() {
     if (!token) return;
+    const mine = era;
     let res; try { res = await call('/messages'); } catch { return; }
+    if (mine !== era) return;
     if (res.status === 404) { forget(); return; } // 끝났거나 기한이 지난 대화면 새로 시작
     if (!res.ok) return;
     const { messages } = await res.json();
+    if (mine !== era) return;
     messages.forEach(add); contact.hidden = true; endBtn.hidden = false;
     const newest = messages.findLast((m) => m.from === 'staff')?.id ?? ''; // 개수가 아니라 마지막 답변이 무엇인지로 비교한다(오래된 글이 목록에서 빠져도 맞게)
     if (isOpen()) store.set(SEEN, newest);
@@ -95,10 +98,12 @@ import { TEL } from '../site.js';
     error.hidden = true;
     const typed = form.body.value, body = typed.trim(); if (!body) return;
     const btn = form.querySelector('button[type=submit]'); btn.disabled = true; busy = true;
+    const mine = era;
     try {
       const res = token ? await call('/messages', { method: 'POST', body: JSON.stringify({ body }) })
         : await call('/start', { method: 'POST', body: JSON.stringify({ body, name: form.name.value, phone: form.phone.value }) });
       const data = await res.json().catch(() => ({}));
+      if (mine !== era) return; // 보내는 사이 다른 탭에서 상담을 끝냈다
       if (res.status === 404 && token) { forget(); throw new Error('지난 대화가 끝나 새로 시작합니다. 다시 보내 주세요.'); }
       if (!res.ok) throw new Error(data.error || '보내지 못했습니다. 잠시 뒤에 다시 시도해 주세요.');
       if (data.token) { token = data.token; store.set(KEY, token); contact.hidden = true; form.name.value = form.phone.value = ''; }
