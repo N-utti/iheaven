@@ -28,4 +28,4 @@ bash scripts/lane.sh dev          # 화면 띄우기 (info = 주소 보기 · pr
 
 ## 최근 착지
 
-새 대화는 `NEXT-STEPS.md` 맨 위가 가리키는 착지 파일부터 읽는다. 지금: `docs/handoffs/2026-12-20-영수증요청-라이트세일.md`
+새 대화는 `NEXT-STEPS.md` 맨 위가 가리키는 착지 파일부터 읽는다. 지금: `docs/handoffs/2026-12-23-메뉴5개-하위쪽-영수증자동읽기.md`
