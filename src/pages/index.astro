@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { TEL, ADDRESS, NAVER_PLACE, BUSAN_ADDRESS, BUSAN_TEL } from '../site.js';
+import { TEL, ADDRESS, NAVER_PLACE, BUSAN_ADDRESS, BUSAN_TEL, PLANS as plans } from '../site.js';
 
 // 구성은 docs/reference/08-디자인-레퍼런스.md §3 권장 구조. 사실(절차·시간·금액)은 service · guide-cost · house 화면과 같은 값
 const process = [
@@ -10,11 +10,6 @@ const process = [
   ['유골 인도 · 안치', '유골함에 모셔 드립니다. 원하시면 헤븐 하우스에 안치하거나 루세떼로 간직합니다.'],
 ];
 
-const plans = [
-  { name: '헤븐 장례', price: '250,000', items: ['염습', '단독 추모실', '종교용품', '국화 헌화 (생화)', '개별화장', '기본 청자 유골함'] },
-  { name: '헤븐 고급 장례', price: '450,000', items: ['헤븐 장례 구성 전체', '고급 수의', '고급 오동나무관', '청자 유골함'], featured: true },
-  { name: '헤븐 최고급 장례', price: '1,000,000', items: ['헤븐 장례 구성 전체', '최고급 수의', '최고급 오동나무관', '무지개 유골함', '헤븐 하우스', '원목 액자'] },
-];
 
 // 기존 사이트 공지 「사후 기초수습 방법 안내」 원문을 글로 옮김
 const aftercare = [
@@ -137,7 +132,7 @@ const mapQuery = encodeURIComponent(ADDRESS);
         <div class="g-price-copy">
           <h2 class="g-h" data-ref="priceH"><span>아이헤븐은 장례비용을</span> <strong>투명하게 공개합니다.</strong></h2>
           <p class="g-p">필요한 구성을 보호자가 직접 고르는 장례. <br /><strong>모든 금액은 체중 5kg 이하 기준이며 부가세 별도입니다.</strong></p>
-          <a class="g-more" href="guide-cost.html">장례 비용 알아보기</a>
+          <a class="g-more" href="pricing.html">장례 비용 알아보기</a>
         </div>
       </div>
       <div class="plan-grid">
@@ -411,27 +406,8 @@ const mapQuery = encodeURIComponent(ADDRESS);
     .price-note, .aftercare .section-head p { display: none; }
   }
 
-  /* ── 기준 화면 틀(21gram 첫 화면을 1440×900 에서 잰 값. docs/reference/home-frame.ref.json · scripts/home-frame-measure.py) ──
-     크기 · 굵기 · 줄 높이 · 자간 · 여백은 기준 값 그대로. 강조색과 글꼴은 아이헤븐 것 */
-  .g { letter-spacing: -1px; }
-  /* 히어로가 뒤에 고정돼 있어(Base.astro) 구역마다 바탕과 겹침 순서를 준다. 안 주면 히어로 사진이 비친다 */
-  section.g { position: relative; z-index: 1; background: #fff; } /* main 은 Base.astro 것이라 여기서 'main >' 으로 고르면 안 먹는다 */
-  .g-wrap { width: min(1250px, 100% - 40px); margin-inline: auto; }
-  .g-wrap--wide { width: min(1266px, 100% - 40px); }
-  .g-narrow { width: min(960px, 100% - 40px); margin-inline: auto; }
-  .g-sec { padding-block: 145px 160px; }
-  .g-h { font-size: 48px; line-height: 57.6px; font-weight: 300; color: #333; letter-spacing: -1px; text-wrap: initial; }
-  .g-h span, .g-h strong { display: block; }
-  .g-h strong { font-weight: 700; }
-  .g-p { margin: 20px 0 0; font-size: 19px; line-height: 28.5px; font-weight: 300; color: #666; }
-  .g-p strong { font-weight: 700; }
-  .g-fine { margin: 20px 0 0; font-size: 14px; line-height: 18px; color: #999; letter-spacing: -.5px; }
-  .g-more { display: inline-flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 185px; height: 33px; box-sizing: border-box; margin-top: 48px; padding: 0 2px; border: 0; border-bottom: 1px solid currentColor; background: none; font: inherit; font-size: 16px; font-weight: 600; letter-spacing: -1px; color: var(--gold-deep); cursor: pointer; }
-  .g-more::after { content: ''; width: 34px; height: 7px; border-bottom: 1px solid currentColor; border-right: 1px solid currentColor; transform: skewX(45deg); transition: width .2s; }
-  .g-more:hover::after { width: 44px; }
-  .g-more--light { color: #fff; }
-  .g-center { text-align: center; }
-  /* 히어로: 가운데 두 줄(가는 글씨 + 굵은 글씨) */
+  /* 기준 화면 틀(.g-*) 스타일은 src/styles/frame.css — 하위 쪽과 같이 쓴다 */
+  /* 히어로만 여기(위쪽 옛 규칙을 덮어야 해서) */
   .hero-media { align-items: flex-start; justify-content: center; padding-top: 240px; }
   .hero-copy.g { max-width: none; gap: 27px; justify-items: center; text-align: center; }
   .hero h1 { font-size: 62px; line-height: 74.4px; font-weight: 300; letter-spacing: -1px; text-wrap: initial; }
@@ -439,99 +415,10 @@ const mapQuery = encodeURIComponent(ADDRESS);
   .hero h1 strong { color: #fff; font-weight: 700; }
   .hero-sub { margin: 0; font-size: 20px; line-height: 24px; color: #fff; }
   .hero-media::before { background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.1) 55%, rgba(0,0,0,.35)); }
-  /* 글 왼쪽 · 사진 오른쪽(사진은 화면 오른쪽 끝을 넘어간다) */
-  .g-split { overflow: hidden; padding-block: 130px 150px; }
-  .g-split-inner { display: grid; grid-template-columns: 459px 882px; align-items: center; }
-  .g-split-photo { width: 882px; height: 520px; object-fit: cover; }
-  /* 가운데 제목 + 넓은 사진 */
-  .g-wide-photo { display: block; width: min(994px, 100%); aspect-ratio: 994 / 497; margin: 40px auto 0; object-fit: cover; border-radius: 10px; }
-  /* 사진을 깔고(.g-bg) 덮개(::before)를 얹는 구역. 사진을 CSS 변수의 url() 로 주면 묶인 CSS 기준 주소(_astro/…)를 찾아 404 가 난다 */
-  .g-bleed, .g-band, .g-cta { position: relative; overflow: hidden; }
-  .g-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  :is(.g-bleed, .g-band, .g-cta)::before { content: ''; position: absolute; inset: 0; z-index: 1; }
-  :is(.g-bleed, .g-band, .g-cta) > .g-wrap { position: relative; z-index: 2; }
-  /* 화면 가득 사진 위에 왼쪽 글 */
-  .g-bleed { min-height: 887px; box-sizing: border-box; padding: 100px 0; }
-  .g-bleed::before { background: linear-gradient(90deg, rgba(255,255,255,.94) 0, rgba(255,255,255,.86) 34%, rgba(255,255,255,0) 68%); }
-  /* 사진 + 고르는 목록 */
-  .g-pick { display: grid; grid-template-columns: 721px 439px; justify-content: center; align-items: center; gap: 30px; margin-top: 109px; text-align: left; }
-  .g-pick-photo { width: 721px; height: 480px; object-fit: cover; }
-  .g-pick-list { display: grid; gap: 14px; }
-  .g-pick-list button { min-height: 86px; padding: 0 24px; border: 1px solid transparent; border-radius: 4px; background: #f5f5f5; font: inherit; font-size: 24px; line-height: 43.2px; font-weight: 400; letter-spacing: -1px; color: #666; text-align: left; cursor: pointer; transition: background .2s, min-height .2s; }
-  .g-pick-list button[aria-pressed="true"] { min-height: 150px; background: #fff; border-color: var(--gold-deep); color: var(--gold-deep); font-weight: 600; }
-  .g-pick-list button:focus-visible, .g-more:focus-visible, .g-band-stat:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-  /* 어두운 띠 */
-  .g-band { height: 330px; box-sizing: border-box; padding-top: 89px; color: #fff; }
-  .g-band::before { background: rgba(60,45,30,.72); }
-  .g-band-inner { display: flex; justify-content: space-between; align-items: flex-start; }
-  .g-band-copy { margin: 0; font-size: 39px; line-height: 50.7px; font-weight: 300; }
-  .g-band-copy strong { font-weight: 700; }
-  .g-band-stat { display: grid; justify-items: end; margin-top: 65px; color: #fff; }
-  .g-band-stat span { font-size: 32px; line-height: 41.6px; font-weight: 300; }
-  .g-band-stat strong { font-size: 47px; line-height: 61.1px; font-weight: 700; }
-  /* 제목 왼쪽 + 사진 카드 셋 */
-  .g-cards-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
-  .g-cards-head > div { max-width: 610px; }
-  .g-cards-head .g-more { margin: 0 0 4px; }
-  .g-cards { list-style: none; margin: 53px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 403px); justify-content: space-between; }
-  .g-card-photo { height: 400px; background: #eee center / cover; }
-  .g-cards h3 { margin: 30px 30px 0; font-size: 23px; line-height: 34.5px; font-weight: 700; color: #333; letter-spacing: -1px; }
-  .g-cards p { margin: 4px 30px 0; font-size: 18px; line-height: 27px; font-weight: 300; color: #666; }
-  /* 장례비용: 사진 왼쪽(화면 왼쪽 끝을 넘어간다) · 글 오른쪽 */
-  .price { overflow: hidden; }
-  .g-price-head { display: grid; grid-template-columns: 705px 1fr; align-items: start; margin-bottom: 110px; }
-  .g-price-photo { width: 970px; height: 520px; margin-left: -220px; object-fit: cover; }
-  .g-price-copy { padding-top: 105px; }
-  .g-loc-head { margin-bottom: 56px; padding-inline: 20px; }
-  /* 채팅 안내 띠 */
-  .g-cta { height: 348px; box-sizing: border-box; padding-top: 80px; color: #fff; }
-  .g-cta::before { background: rgba(40,36,32,.8); }
-  .g-cta-inner { display: grid; grid-template-columns: 853px 1fr; }
-  .g-cta-title { margin: 0; font-size: 30px; line-height: 36px; font-weight: 300; }
-  .g-cta-title strong { font-weight: 700; }
-  .g-cta-body { margin: 110px 0 0; font-size: 19px; line-height: 28.5px; font-weight: 300; }
-  .g-cta-body strong { font-weight: 700; }
-  .g-cta .g-more { margin-top: 46px; }
-
-  /* 1440 보다 좁은 화면: 같은 비율로 줄인다 */
   @media (max-width: 1320px) {
-    .g-h { font-size: clamp(28px, 3.6vw, 48px); line-height: 1.2; }
     .hero h1 { font-size: clamp(32px, 4.6vw, 62px); line-height: 1.2; }
-    .g-split-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; }
-    .g-split-photo { width: 100%; height: auto; aspect-ratio: 882 / 520; }
-    .g-pick { grid-template-columns: minmax(0, 1.64fr) minmax(0, 1fr); }
-    .g-pick-photo { width: 100%; height: auto; aspect-ratio: 721 / 480; }
-    .g-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .g-card-photo { height: auto; aspect-ratio: 403 / 400; }
-    .g-price-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
-    .g-price-photo { width: 100%; height: auto; aspect-ratio: 970 / 520; margin-left: 0; }
-    .g-price-copy { padding-top: 0; align-self: center; }
-    .g-cta-inner { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; }
-    .g-band-copy { font-size: clamp(24px, 3vw, 39px); line-height: 1.3; }
-    .g-band-stat span { font-size: clamp(20px, 2.4vw, 32px); } .g-band-stat strong { font-size: clamp(30px, 3.6vw, 47px); }
   }
   @media (max-width: 860px) {
-    .g { letter-spacing: -.5px; }
-    .g-sec, .g-split { padding-block: 72px; }
-    .g-h { font-size: 28px; } .g-h span, .g-h strong { display: inline; }
-    .g-p { font-size: 16px; line-height: 1.6; } .g-p br, .g-band-copy br, .g-cta-body br { display: none; }
-    .g-more { margin-top: 28px; }
     .hero-media { padding-top: 160px; } .hero h1 { font-size: 30px; line-height: 1.3; } .hero-sub { font-size: 15px; line-height: 1.5; padding-inline: 20px; } .hero-sub br { display: none; }
-    .g-split-inner, .g-pick, .g-price-head, .g-cta-inner { grid-template-columns: 1fr; gap: 28px; }
-    .g-split-photo { order: -1; }
-    .g-wide-photo { margin-top: 28px; aspect-ratio: 4 / 3; }
-    .g-bleed { min-height: 0; padding: 72px 0 260px; }
-    .g-bleed::before { background: linear-gradient(180deg, rgba(255,255,255,.96) 0, rgba(255,255,255,.9) 52%, rgba(255,255,255,0) 78%); }
-    .g-bleed .g-bg { object-position: center bottom; }
-    .g-pick { margin-top: 36px; } .g-pick-list { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .g-pick-list button, .g-pick-list button[aria-pressed="true"] { min-height: 52px; padding: 0 8px; font-size: 16px; line-height: 1.3; text-align: center; }
-    .g-band, .g-cta { height: auto; padding: 56px 0; }
-    .g-band-inner { display: grid; gap: 28px; } .g-band-stat { justify-items: start; margin-top: 0; }
-    .g-cards-head { display: grid; } .g-cards-head .g-more { margin-top: 24px; justify-self: start; }
-    .g-cards { grid-template-columns: 1fr; gap: 36px; margin-top: 36px; } .g-card-photo { aspect-ratio: 16 / 10; }
-    .g-cards h3 { margin: 18px 0 0; font-size: 20px; line-height: 1.4; } .g-cards p { margin: 6px 0 0; font-size: 16px; line-height: 1.6; }
-    .g-price-head { margin-bottom: 40px; }
-    .g-cta-title { font-size: 24px; line-height: 1.3; } .g-cta-body { margin-top: 0; font-size: 16px; line-height: 1.6; }
-    .g-loc-head { margin-bottom: 28px; }
   }
 </style>

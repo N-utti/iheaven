@@ -1,0 +1,23 @@
+---
+// 하위 쪽 끝: 안내 상자 둘 + 채팅 안내 띠 (기준 화면의 하위 쪽 끝 구성)
+import { TEL } from '../site.js';
+const { cost = true } = Astro.props;
+---
+<section class="g cta-pair">
+  <div class="g-wrap">
+    {cost
+      ? <a class="cta-box" data-ref="ctaBox" href="pricing.html"><img class="g-bg" src="images/house-hall.jpg" alt="" loading="lazy" /><strong data-ref="ctaTitle">장례 비용 안내</strong><span data-ref="ctaBody">장례 구성과 비용 확인하기</span></a>
+      : <a class="cta-box" data-ref="ctaBox" href="service.html"><img class="g-bg" src="images/memorial.jpg" alt="" loading="lazy" /><strong data-ref="ctaTitle">장례 절차 안내</strong><span data-ref="ctaBody">상담부터 유골 인도까지 확인하기</span></a>}
+    <a class="cta-box" data-ref="ctaBox" href={`tel:${TEL}`}><img class="g-bg" src="images/hero-3.jpg" alt="" loading="lazy" /><strong>장례 예약 및 문의</strong><span>24시 장례상담 ｜ {TEL}</span></a>
+  </div>
+</section>
+<section class="g g-cta">
+  <img class="g-bg" src="images/hero-2.jpg" alt="" loading="lazy" />
+  <div class="g-wrap g-cta-inner">
+    <div>
+      <p class="g-cta-title">장례가 처음이신가요? <br /><strong>채팅으로 편하게 물어보세요.</strong></p>
+      <button type="button" class="g-more g-more--light" onclick="document.querySelector('.chat-open').click()">채팅 상담 시작하기</button>
+    </div>
+    <p class="g-cta-body">장례 준비부터 비용까지, 미리 물어보셔도 됩니다. <br />작은 질문도 편하게 남겨 주세요. <br /><strong>확인하는 대로 답변드립니다.</strong></p>
+  </div>
+</section>

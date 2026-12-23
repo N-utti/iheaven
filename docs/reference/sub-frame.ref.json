@@ -1,0 +1,357 @@
+{
+ "_기준": "21gram 하위 쪽 5개 (2026-12-23 측정, scripts/site-structure-measure.py): /branch · /pricing · /lucete · /process · /252",
+ "_조건": "화면 1440x900 · 배율 1(CSS px) · Chromium · 동작 줄이기 켬",
+ "_허용오차": "글자 크기·굵기·모서리·자간 0 / 줄 높이 0.1 / 폭·높이·가로 위치 ±1px. 세로 위치와 전체 길이는 판정하지 않음",
+ "_기준과 다르게 둔 것": [
+  "글 · 사진은 아이헤븐 것. 강조색은 아이헤븐 토큰(단추 --brand, 강조 글 --gold-deep)",
+  "메뉴 이름: 지점안내 → 시설안내(house), 추모보석(lucete), 장례절차(service), 부가서비스 → 장례용품(goods). 아이헤븐에 없는 내용(지점 목록 · 운구 · 지점별 표)은 만들지 않음",
+  "상단 메뉴 높이: 기준 95px, 아이헤븐 84px 그대로(세로 위치는 판정 안 함)",
+  "시설안내: 기준의 지점 목록 · 건축 소개 띠 · 사진 슬라이더 대신 아이헤븐 사진 6장 + 안치 비용 표(표 모양은 기준 /252 의 표, 폭은 아이헤븐 틀 1250px)",
+  "장례비용: 기준 4개 구성 → 아이헤븐 3개. 체중 구분 줄은 「체중 5kg 이하」 1줄(아이헤븐은 체중별 금액표를 공개하지 않음). 후기 숫자(30,000건 · 98% · 4.95점) 자리에는 루세떼 · 헤븐 하우스 금액",
+  "추모보석: 기준은 긴 그림(폭 1000px) 7장으로 된 쪽 → 아이헤븐은 글 · 사진 구역(특허 · 종류 · 스톤 · 주얼리 · 비용) 유지, 위쪽 띠 · 소개 · 둥근 단추만 기준 수치",
+  "장례절차: 기준의 자주 묻는 질문 · 이동 지원 구역은 없음(아이헤븐은 faq.html 이 따로 있음). 장례 구성 · 컬렉션 구역은 아이헤븐 것 유지",
+  "장례용품: 기준 /252 는 운구 서비스 안내 → 위쪽 띠 · 탭만 기준 수치, 용품 목록은 아이헤븐 것",
+  "안내 글(guide*.html) · 자주 묻는 질문 · 개인정보 처리방침은 기준에 대응하는 쪽이 없어 그대로 둠"
+ ],
+ "pages": {
+  "house.html": {
+   "heroH": {
+    "size": 48,
+    "lh": 57.6,
+    "weight": 300,
+    "ls": -1,
+    "x": 95
+   },
+   "heroBold": {
+    "weight": 700,
+    "size": 48
+   },
+   "heroBody": {
+    "size": 19,
+    "lh": 28.5,
+    "weight": 300,
+    "ls": -1,
+    "x": 95
+   },
+   "heroBtn": {
+    "size": 16,
+    "radius": 8,
+    "h": 52.86
+   },
+   "heroPhoto": {
+    "w": 625,
+    "h": 413,
+    "x": 720
+   },
+   "ctaBox": {
+    "w": 610,
+    "h": 165,
+    "xs": [
+     95,
+     735
+    ]
+   },
+   "ctaTitle": {
+    "size": 30,
+    "lh": 36,
+    "weight": 700,
+    "ls": -1,
+    "x": 145
+   },
+   "ctaBody": {
+    "size": 19,
+    "lh": 28.5,
+    "weight": 300,
+    "ls": -1
+   },
+   "tableCell": {
+    "size": 15,
+    "lh": 27,
+    "h": 44
+   }
+  },
+  "service.html": {
+   "heroH": {
+    "size": 48,
+    "lh": 57.6,
+    "weight": 300,
+    "ls": -1,
+    "x": 95
+   },
+   "heroBold": {
+    "weight": 700,
+    "size": 48
+   },
+   "heroBody": {
+    "size": 19,
+    "lh": 28.5,
+    "weight": 300,
+    "ls": -1,
+    "x": 95
+   },
+   "heroBtn": {
+    "size": 16,
+    "radius": 8,
+    "h": 52.86
+   },
+   "heroPhoto": {
+    "w": 625,
+    "h": 413,
+    "x": 720
+   },
+   "ctaBox": {
+    "w": 610,
+    "h": 165,
+    "xs": [
+     95,
+     735
+    ]
+   },
+   "ctaTitle": {
+    "size": 30,
+    "lh": 36,
+    "weight": 700,
+    "ls": -1,
+    "x": 145
+   },
+   "ctaBody": {
+    "size": 19,
+    "lh": 28.5,
+    "weight": 300,
+    "ls": -1
+   },
+   "band": {
+    "w": 1440,
+    "h": 593.2
+   },
+   "bandH": {
+    "size": 48,
+    "lh": 57.6,
+    "weight": 300,
+    "ls": -1
+   },
+   "bandBody": {
+    "size": 18,
+    "lh": 21.6,
+    "weight": 300,
+    "ls": -1
+   },
+   "stepsH": {
+    "x": 95,
+    "size": 48
+   },
+   "stepPhoto": {
+    "w": 403.3,
+    "h": 350,
+    "xs": [
+     95,
+     518.3,
+     941.7,
+     95,
+     518.3,
+     941.7
+    ]
+   },
+   "stepTitle": {
+    "size": 23,
+    "lh": 32.2,
+    "weight": 700,
+    "ls": -1,
+    "x": 115
+   },
+   "stepBody": {
+    "size": 18,
+    "lh": 27,
+    "weight": 300,
+    "ls": -1,
+    "w": 363.3
+   },
+   "chip": {
+    "size": 15,
+    "lh": 18,
+    "weight": 600,
+    "radius": 4,
+    "w": 250
+   }
+  },
+  "pricing.html": {
+   "heroH": {
+    "size": 48,
+    "lh": 57.6,
+    "weight": 700,
+    "ls": -1,
+    "x": 90
+   },
+   "heroBody": {
+    "size": 19.29,
+    "lh": 28.935,
+    "weight": 400,
+    "ls": -1,
+    "x": 90
+   },
+   "heroBtn": {
+    "size": 16,
+    "radius": 4,
+    "h": 52.86
+   },
+   "heroPhoto": {
+    "w": 630,
+    "h": 416,
+    "x": 720,
+    "radius": 10
+   },
+   "note": {
+    "size": 16,
+    "lh": 28.8,
+    "x": 120
+   },
+   "planPhoto": {
+    "w": 717,
+    "h": 478,
+    "xs": [
+     95,
+     95,
+     95
+    ]
+   },
+   "planKicker": {
+    "size": 16,
+    "lh": 16,
+    "weight": 400,
+    "x": 851.7
+   },
+   "planTitle": {
+    "size": 30,
+    "lh": 36,
+    "weight": 700,
+    "ls": -1
+   },
+   "planIncl": {
+    "size": 15,
+    "lh": 27,
+    "weight": 400
+   },
+   "planLabel": {
+    "size": 22,
+    "lh": 26.4,
+    "weight": 700
+   },
+   "planPrice": {
+    "size": 22,
+    "lh": 26.4,
+    "weight": 700
+   },
+   "centerH": {
+    "size": 48,
+    "lh": 57.6,
+    "weight": 700,
+    "ls": -1
+   },
+   "statLabel": {
+    "size": 19.29,
+    "lh": 28.935,
+    "weight": 400
+   },
+   "statNum": {
+    "size": 48,
+    "lh": 57.6,
+    "weight": 700
+   }
+  },
+  "lucete.html": {
+   "banner": {
+    "w": 1440,
+    "h": 351.6
+   },
+   "bannerTitle": {
+    "size": 32.145,
+    "lh": 38.574,
+    "weight": 400
+   },
+   "bannerSub": {
+    "size": 15,
+    "lh": 27,
+    "weight": 400
+   },
+   "leadH": {
+    "size": 36,
+    "lh": 43.2,
+    "weight": 700,
+    "x": 308.3
+   },
+   "leadBody": {
+    "size": 15,
+    "lh": 27,
+    "weight": 400,
+    "x": 735
+   },
+   "pill": {
+    "size": 17,
+    "radius": 9999
+   },
+   "ctaBox": {
+    "w": 610,
+    "h": 165,
+    "xs": [
+     95,
+     735
+    ]
+   },
+   "ctaTitle": {
+    "size": 30,
+    "lh": 36,
+    "weight": 700,
+    "ls": -1,
+    "x": 145
+   },
+   "ctaBody": {
+    "size": 19,
+    "lh": 28.5,
+    "weight": 300,
+    "ls": -1
+   }
+  },
+  "goods.html": {
+   "banner": {
+    "w": 1440,
+    "h": 255.6
+   },
+   "bannerTitle": {
+    "size": 32.145,
+    "lh": 38.574,
+    "weight": 400
+   },
+   "bannerSub": {
+    "size": 15,
+    "lh": 27,
+    "weight": 400
+   },
+   "tab": {
+    "size": 16,
+    "lh": 28.8,
+    "weight": 400
+   },
+   "ctaBox": {
+    "w": 610,
+    "h": 165,
+    "xs": [
+     95,
+     735
+    ]
+   },
+   "ctaTitle": {
+    "size": 30,
+    "lh": 36,
+    "weight": 700,
+    "ls": -1,
+    "x": 145
+   },
+   "ctaBody": {
+    "size": 19,
+    "lh": 28.5,
+    "weight": 300,
+    "ls": -1
+   }
+  }
+ }
+}
