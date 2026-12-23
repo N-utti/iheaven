@@ -1,5 +1,5 @@
 ---
-import { TEL, BOOKING, ADDRESS, NAVER_PLACE, BUSAN_ADDRESS, BUSAN_TEL } from '../site.js';
+import { TEL, BOOKING, ADDRESS, NAVER_PLACE, BUSAN_ADDRESS, BUSAN_TEL, CHAT } from '../site.js';
 import ChatWidget from '../components/ChatWidget.astro';
 import '../styles/frame.css';
 // paged: 메인처럼 휠 한 번에 한 섹션씩 넘기는 페이지(index.astro script). 그 페이지에선 아래 히어로 자동 스크롤을 끔
@@ -281,7 +281,7 @@ const business = {
     <a href={`tel:${TEL}`} class="is-primary">전화 상담</a>
     <a href={BOOKING} target="_blank" rel="noopener">예약하기</a>
   </nav>
-  <ChatWidget />
+  {CHAT && <ChatWidget />}
 </body>
 </html>
 

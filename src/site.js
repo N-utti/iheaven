@@ -7,6 +7,8 @@ export const BUSAN_ADDRESS = '부산 수영로 231 센추리21오피스텔 1433�
 export const BUSAN_TEL = '010-8844-5599';
 // 상담 창 「다른 방법으로 문의」. 주소를 넣으면 아이콘이 나타난다(비어 있으면 숨김)
 export const KAKAO = '';
+// 상담 창 스위치. 상담 서버가 없는 곳(GitHub Pages)에서 빌드할 때 PUBLIC_CHAT=off 로 끈다(.github/workflows/deploy.yml)
+export const CHAT = import.meta.env.PUBLIC_CHAT !== 'off';
 export const INSTAGRAM = '';
 // 장례 구성 3가지(5kg 이하 · 부가세 별도). 첫 화면 · 장례비용 쪽이 같이 쓴다. 바꾸면 guide-cost · faq · llms.txt 도 같이
 export const PLANS = [
