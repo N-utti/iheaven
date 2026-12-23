@@ -329,12 +329,15 @@ const business = {
   /* 맨 위(히어로 위)에선 투명 + 흰 글씨. 위 script 가 스크롤 위치로 is-top 을 토글. 모바일 메뉴가 열리면 해제 */
   .site-header { transition: background .3s, box-shadow .3s, border-color .3s; }
   .site-header.is-top:not(.is-open) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-bottom-color: transparent; }
-  .site-header.is-top:not(.is-open) :is(.nav a, .header-cta, .header-cta strong, .nav-toggle) { color: #fff; }
+  .site-header.is-top:not(.is-open) :is(.header-cta, .header-cta strong, .nav-toggle) { color: #fff; }
+  .site-header.is-top:not(.is-open) .nav a { color: rgba(255,255,255,.75); }
   .site-header.is-top:not(.is-open) .brand img { filter: brightness(0) invert(1); }
   .header-inner { --pad: clamp(20px, 3vw, 44px); display: flex; align-items: center; justify-content: space-between; gap: 0 32px; height: 84px; padding-inline: var(--pad); }
-  .nav { display: flex; gap: clamp(25px, 2.4vw + 5px, 45px); font-size: 16px; font-weight: 500; color: var(--ink); }
+  /* 메뉴 글자는 기준 화면 값(19px · 보통 굵기 · 자간 -1px · 회색, 맨 위에서는 흰색 75%). docs/reference/home-frame.ref.json */
+  .nav { display: flex; gap: clamp(20px, 20vw - 196px, 88px); font-size: 19px; font-weight: 400; letter-spacing: -1px; line-height: 34.2px; color: #979797; }
   .nav a:hover, .nav a[aria-current] { color: var(--gold-deep); text-decoration: underline; text-underline-offset: 8px; }
   .nav a[aria-current] { font-weight: 700; }
+  .header-actions .header-book { width: 170px; height: 53px; padding: 0; font-size: 22px; font-weight: 400; letter-spacing: -1px; } /* 기준 화면의 예약 단추 크기 */
   .header-actions { display: flex; align-items: center; gap: 25px; }
   .header-cta { font-size: 14px; color: var(--muted); }
   .header-cta strong { display: block; font-size: 20px; color: var(--gold-deep); line-height: 1.2; transition: color .2s; }
