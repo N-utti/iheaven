@@ -1,0 +1,74 @@
+{
+ "_조건": "https://21gram.co.kr/ 안내 말풍선 · 1280×800 · 배율 1 · 크로미움(창 띄움) · 2026-12-23. 재는 법: python scripts/chat-label-measure.py ref|mine",
+ "_허용오차": "폭·높이 ±1px, 나머지 0",
+ "_위치": {
+  "말풍선 오른쪽 끝 = 상담 단추 오른쪽 끝": 0,
+  "말풍선 아래와 상담 단추 위 사이": 10
+ },
+ "_기준과 다르게 둔 것": [
+  "상태 문구: 기준 「몇 분 내 답변 받으실 수 있어요」 → 「확인하는 대로 답변드립니다」(몇 분 안 답변을 지킬 장치가 없다). 그래서 statusText 폭은 판정하지 않는다",
+  "글꼴: 프로젝트 글꼴(Pretendard)",
+  "상담 단추 자체(기준 56px 원)는 이번 범위가 아니다"
+ ],
+ "box": {
+  "w": 300,
+  "h": 70,
+  "radius": "20px",
+  "padding": "14px 48px 14px 14px",
+  "shadow": "rgba(255, 255, 255, 0.12) 0px 0px 2px 0px inset, rgba(0, 0, 0, 0.05) 0px 0px 2px 1px, rgba(0, 0, 0, 0.15) 0px 4px 12px 0px",
+  "background": "rgb(255, 255, 255)",
+  "display": "flex",
+  "alignItems": "center"
+ },
+ "text": {
+  "w": 238,
+  "h": 42,
+  "gap": "2px",
+  "padding": "1px 2px"
+ },
+ "title": {
+  "w": 234,
+  "h": 20,
+  "fontSize": "15px",
+  "fontWeight": "700",
+  "lineHeight": "20px",
+  "letterSpacing": "-0.1px",
+  "color": "rgb(0, 0, 0)",
+  "textAlign": "left"
+ },
+ "status": {
+  "h": 18,
+  "gap": "normal 4px",
+  "alignItems": "center"
+ },
+ "statusText": {
+  "h": 18,
+  "fontSize": "13px",
+  "fontWeight": "400",
+  "lineHeight": "18px",
+  "color": "rgba(0, 0, 0, 0.4)"
+ },
+ "dot": {
+  "w": 16,
+  "h": 16,
+  "color": "rgb(49, 165, 82)"
+ },
+ "closeArea": {
+  "w": 38,
+  "h": 38,
+  "padding": "10px 10px 0px 0px",
+  "position": "absolute"
+ },
+ "close": {
+  "w": 28,
+  "h": 28,
+  "radius": "18px",
+  "padding": "4px",
+  "background": "rgba(0, 0, 0, 0.05)",
+  "color": "rgba(0, 0, 0, 0.4)"
+ },
+ "closeIcon": {
+  "w": 20,
+  "h": 20
+ }
+}

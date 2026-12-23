@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import SubEnd from '../components/SubEnd.astro';
+import { TEL, PLANS } from '../site.js';
+// 금액은 src/site.js PLANS(첫 화면과 같은 값). 사진 · 한 줄 소개만 여기서 붙인다
+const rows = [
+  ['memorial.jpg', '꽃과 조명으로 꾸민 단독 추모실', '염습부터 유골함까지 기본을 갖춘 구성'],
+  ['col-coffin.jpg', '아이헤븐 각인이 들어간 오동나무관', '수의와 오동나무관을 더한 구성'],
+  ['house-1.jpg', '흰색 안치단이 벽면을 채운 헤븐 하우스', '최고급 수의와 관, 안식처까지 더한 구성'],
+].map(([photo, alt, kicker], i) => ({ ...PLANS[i], photo, alt, kicker }));
+const extras = [
+  ['루세떼 장례', '800,000', '원부터', 'lucete.html#price'],
+  ['루세떼 제작만', '600,000', '원', 'lucete.html#price'],
+  ['헤븐 하우스 안치 (1년)', '200,000', '원부터', 'house.html#price'],
+];
+---
+<Base title="장례비용 | 김해 반려동물 장례식장 아이헤븐" description="아이헤븐 반려동물 장례비용. 헤븐 장례 250,000원, 헤븐 고급 장례 450,000원, 헤븐 최고급 장례 1,000,000원(체중 5kg 이하 기준, 부가세 별도)과 구성별 포함 내용을 공개합니다.">
+  <section class="g sub-hero sub-hero--wide">
+    <div class="g-wrap sub-hero-inner">
+      <div class="sub-hero-copy">
+        <h1 data-ref="heroH"><span>아이헤븐은 장례비용을</span> <strong data-ref="heroBold">투명하게 공개합니다.</strong></h1>
+        <p class="g-p" data-ref="heroBody">필요한 구성을 보호자가 직접 고르는 장례. <br />구성별 포함 내용과 금액을 그대로 적어 둡니다.</p>
+        <a class="sub-btn" data-ref="heroBtn" href={`tel:${TEL}`}>24시 장례상담 {TEL}</a>
+      </div>
+      <img class="sub-hero-photo" data-ref="heroPhoto" src="images/house-hall.jpg" alt="밝은 복도 끝에 그림이 걸린 아이헤븐 내부" />
+    </div>
+  </section>
+
+  <section class="g" id="price">
+    <div class="g-wrap">
+      <ul class="price-notes">
+        <li data-ref="note">모든 장례비용은 <strong>체중 5kg 이하 기준</strong>입니다. 5kg이 넘는 아이는 체중에 따라 달라집니다.</li>
+        <li>모든 금액은 <strong>부가세 별도</strong>입니다. <a class="text-link" href="guide-cost.html">부가세 포함 금액과 비용이 달라지는 경우</a></li>
+        <li>관 · 수의 · 유골함은 따로 고르실 수 있습니다. <a class="text-link" href="goods.html">장례용품 금액 보기</a></li>
+      </ul>
+      <div class="plan-rows">
+        {rows.map((p) => (
+          <article class="plan-row">
+            <img data-ref="planPhoto" src={`images/${p.photo}`} alt={p.alt} loading="lazy" />
+            <div class="plan-row-body">
+              <p class="plan-kicker" data-ref="planKicker">{p.kicker}</p>
+              <h2 data-ref="planTitle">{p.name}</h2>
+              <p class="plan-incl" data-ref="planIncl">{p.items.join(' · ')}</p>
+              <dl class="plan-prices"><div><dt data-ref="planLabel">체중 5kg 이하</dt><dd data-ref="planPrice">{p.price}원</dd></div></dl>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="g g-sec g-center">
+    <div class="g-wrap">
+      <h2 class="g-h g-h--bold" data-ref="centerH">장례 뒤에도 곁에 둘 수 있도록</h2>
+      <p class="g-p">유골분을 보석으로 만드는 <strong>루세떼</strong>와, 언제든 찾아올 수 있는 안식처 <strong>헤븐 하우스</strong>의 비용입니다.</p>
+      <div class="stat-row" style="margin-top: 70px">
+        {extras.map(([label, num, unit, href]) => <a href={href}><span class="stat-label" data-ref="statLabel">{label}</span><strong data-ref="statNum">{num}<small>{unit}</small></strong></a>)}
+      </div>
+    </div>
+  </section>
+
+  <SubEnd cost={false} />
+</Base>
+
+<style>
+  #price { padding-bottom: 20px; }
+</style>

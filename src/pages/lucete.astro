@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { TEL, BOOKING } from '../site.js';
+import SubEnd from '../components/SubEnd.astro';
+import { TEL } from '../site.js';
 
 // 내용은 모두 옛 사이트 루세떼·루세떼 장례서비스·장례비용 페이지 원문에서 옮김
 const patent = [
@@ -27,13 +28,6 @@ const jewelry = [
   { name: 'CROSS JCM-01', photo: 'jewelry-cross.jpg', price: '실버 1,300,000원 · 골드 1,600,000원', items: ['무빙 루세떼 또는 퀀텀 루세떼 3개', '십자가 바닥면에 각인', '체인 별도 구매'] },
 ];
 
-const heroPhotos = [
-  ['lucete.jpg', '원목 함에 담긴 초록빛 루세떼 스톤과 강아지 조각'],
-  ['lucete-hero-2.jpg', '원목 함 가득 담긴 루세떼 스톤과 유리구'],
-  ['lucete-hero-3.jpg', '아크릴 큐브 위의 루세떼 스톤과 이름이 새겨진 원목 함'],
-  ['lucete-hero-4.jpg', '흰 꽃과 석고상 옆에 모아 놓은 루세떼 스톤'],
-];
-
 const stones = [
   ['stone-1.jpg', '조약돌 위에 올린 초록 루세떼 스톤'],
   ['stone-2.jpg', '레이스 위에 흩어진 루세떼 스톤'],
@@ -50,31 +44,26 @@ const plans = [
   { name: '루세떼 최고급 장례', price: '1,400,000', items: ['헤븐 최고급 장례 서비스 (무지개 유골함, 헤븐 하우스 제외)', '최고급 호두나무 루세떼함', '루세떼 제작'] },
 ];
 ---
-<Base title="루세떼 유골 보석 | 김해 반려동물 장례식장 아이헤븐" description="반려동물 유골분으로 만드는 순도 99.99%의 유골 보석, 루세떼. 특허(제10-1124873호) 공정으로 유골 손실 없이 제작합니다.">
-  <section class="section intro">
-    <div class="intro-inner">
-      <div class="intro-copy">
-        <p class="badge">특허 제10-1124873호</p>
-        <h1>추억을 담은 영원한 빛, <br />루세떼</h1>
-        <p>LUCETE는 스페인어로 "밝게 빛나라"라는 뜻입니다. 반려동물 유골분으로 만드는 순도 99.99%의 유골 보석화 서비스입니다.</p>
-        <p>단순한 스톤이 아닌 강도와 투명도를 갖춘 아름다운 보석으로, 전문가의 세공을 거쳐 반지와 목걸이에 담아 영원히 함께하실 수 있습니다.</p>
-        <div class="intro-cta">
-          <a class="btn btn--gold" href={`tel:${TEL}`}>루세떼 상담 {TEL}</a>
-          <a class="intro-link" href="#price">비용 보기</a>
-        </div>
+<Base title="추모보석 루세떼 | 김해 반려동물 장례식장 아이헤븐" description="반려동물 유골분으로 만드는 순도 99.99%의 유골 보석, 루세떼. 특허(제10-1124873호) 공정으로 유골 손실 없이 제작합니다.">
+  <section class="sub-banner sub-banner--under" data-ref="banner">
+    <img class="g-bg" src="images/lucete-hero-2.jpg" alt="" />
+    <h1 data-ref="bannerTitle">iHeaven Lucete</h1>
+    <p data-ref="bannerSub">아이헤븐 루세떼</p>
+  </section>
+
+  <section class="g sub-lead">
+    <div class="sub-lead-inner">
+      <h2 data-ref="leadH">추억을 담은 <br />영원한 빛 <small>루세떼 Lucete</small></h2>
+      <div class="sub-lead-body">
+        <p data-ref="leadBody">LUCETE는 스페인어로 "밝게 빛나라"라는 뜻입니다. <strong>반려동물 유골분으로 만드는 순도 99.99%의 유골 보석화 서비스</strong>입니다.</p>
+        <p>단순한 스톤이 아닌 강도와 투명도를 갖춘 아름다운 보석으로, 전문가의 세공을 거쳐 반지와 목걸이에 담아 영원히 함께하실 수 있습니다. 특허 제10-1124873호.</p>
+        <a class="sub-pill" data-ref="pill" href={`tel:${TEL}`}>루세떼 상담 {TEL}</a>
       </div>
-      <!-- 슬라이더 동작은 Base.astro. 자동 5초 넘김, 드래그·스와이프 -->
-      <div class="intro-media">
-        <div class="intro-photo">
-          {heroPhotos.map(([src, alt], i) => <img src={`images/${src}`} alt={alt} draggable="false" loading={i ? 'lazy' : 'eager'} />)}
-        </div>
-      </div>
-      <a class="hero-scroll" href="#patent" aria-label="아래로 스크롤"><span>SCROLL</span><i aria-hidden="true"></i></a>
     </div>
   </section>
 
   <section class="section" id="patent">
-    <div class="wrap patent">
+    <div class="g-wrap patent">
       <img class="patent-photo" src="images/lucete-process.jpg" alt="유리 벽 너머로 제작 장비가 보이는 루세떼 별관 내부" loading="lazy" />
       <div class="patent-copy">
         <p class="eyebrow">LUCETE PATENT</p>
@@ -88,7 +77,7 @@ const plans = [
   </section>
 
   <section class="section soft">
-    <div class="wrap">
+    <div class="g-wrap">
       <div class="section-head">
         <p class="eyebrow">루세떼 종류</p>
         <h2>무빙 루세떼와 퀀텀 루세떼</h2>
@@ -106,7 +95,7 @@ const plans = [
   </section>
 
   <section class="section">
-    <div class="wrap">
+    <div class="g-wrap">
       <div class="section-head">
         <p class="eyebrow">루세떼 스톤</p>
         <h2>아이의 빛을 담은 작은 보석</h2>
@@ -119,7 +108,7 @@ const plans = [
   </section>
 
   <section class="section soft">
-    <div class="wrap">
+    <div class="g-wrap">
       <div class="section-head">
         <p class="eyebrow">루세떼 주얼리</p>
         <h2>반지와 목걸이로, 언제나 함께</h2>
@@ -142,7 +131,7 @@ const plans = [
   </section>
 
   <section class="section" id="price">
-    <div class="wrap">
+    <div class="g-wrap">
       <div class="section-head">
         <p class="eyebrow">루세떼 비용</p>
         <h2>장례와 함께, 또는 제작만</h2>
@@ -161,16 +150,7 @@ const plans = [
     </div>
   </section>
 
-  <section class="section intro closing">
-    <div class="wrap closing-inner">
-      <h2>루세떼 상담</h2>
-      <p>루세떼 제작과 장례 예약은 24시간 상담해 드립니다.</p>
-      <div class="intro-cta">
-        <a class="btn btn--gold" href={`tel:${TEL}`}>24시 상담 {TEL}</a>
-        <a class="btn btn--light" href={BOOKING} target="_blank" rel="noopener">예약하기</a>
-      </div>
-    </div>
-  </section>
+  <SubEnd />
 </Base>
 
 <script>
@@ -182,15 +162,11 @@ const plans = [
 </script>
 
 <style>
-  /* 인트로 공통 꼴·슬라이더는 Base.astro. 여기선 메인 카드와 잇는 전환 이름만 */
-  .intro-photo { view-transition-name: lucete-photo; }
-  .intro-photo img { object-position: 35% center; }
-
   .patent { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
   .patent-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   .patent-copy { display: grid; gap: 16px; }
   .patent-cert { width: min(100%, clamp(240px, 36vh, 420px)); height: auto; margin-top: 12px; border: 1px solid var(--line); }
-  .patent h2 { font-size: clamp(24px, 2.6vw, 32px); }
+  .patent h2 { font-size: 36px; line-height: 43.2px; }
   .patent ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; color: var(--ink); }
   .patent li { padding-left: 26px; text-indent: -26px; }
   .patent li::before, .jewelry li li::before { content: '✓'; color: var(--gold-deep); font-weight: 700; display: inline-block; width: 26px; text-indent: 0; }
@@ -201,8 +177,8 @@ const plans = [
   .kinds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .kinds article { display: grid; gap: 10px; align-content: start; }
   .kind-photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 10px; }
-  .kinds h3 { font-size: 18px; }
-  .kinds p { font-size: 15px; }
+  .kinds h3 { font-size: 23px; line-height: 32.2px; }
+  .kinds p { font-size: 18px; line-height: 27px; font-weight: 300; color: #666; }
 
   .jewelry { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 20px; }
   /* subgrid: 같은 줄 카드끼리 사진·이름·가격·설명·더 보기 행 높이를 공유해 가격이 두 줄이어도 아래가 나란히 */

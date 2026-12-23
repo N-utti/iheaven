@@ -1,0 +1,239 @@
+/* 기준 화면(21gram) 틀. 크기 · 굵기 · 줄 높이 · 자간 · 여백은 기준 값 그대로, 색과 글꼴은 아이헤븐 것.
+   첫 화면: docs/reference/home-frame.ref.json / 하위 쪽: docs/reference/sub-frame.ref.json. 재는 법: scripts/home-frame-measure.py */
+/* ── 기준 화면 틀(21gram 첫 화면을 1440×900 에서 잰 값. docs/reference/home-frame.ref.json · scripts/home-frame-measure.py) ──
+   크기 · 굵기 · 줄 높이 · 자간 · 여백은 기준 값 그대로. 강조색과 글꼴은 아이헤븐 것 */
+.g { letter-spacing: -1px; }
+/* 히어로가 뒤에 고정돼 있어(Base.astro) 구역마다 바탕과 겹침 순서를 준다. 안 주면 히어로 사진이 비친다 */
+section.g { position: relative; z-index: 1; background: #fff; }
+.g-wrap { width: min(1250px, 100% - 40px); min-width: 0; margin-inline: auto; }
+.g-wrap--wide { width: min(1266px, 100% - 40px); }
+.g-narrow { width: min(960px, 100% - 40px); margin-inline: auto; }
+.g-sec { padding-block: 145px 160px; }
+.g-h { font-size: 48px; line-height: 57.6px; font-weight: 300; color: #333; letter-spacing: -1px; text-wrap: initial; }
+.g-h span, .g-h strong { display: block; }
+.g-h strong { font-weight: 700; }
+.g-p { margin: 20px 0 0; font-size: 19px; line-height: 28.5px; font-weight: 300; color: #666; }
+.g-p strong { font-weight: 700; }
+.g-fine { margin: 20px 0 0; font-size: 14px; line-height: 18px; color: #999; letter-spacing: -.5px; }
+.g-more { display: inline-flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 185px; height: 33px; box-sizing: border-box; margin-top: 48px; padding: 0 2px; border: 0; border-bottom: 1px solid currentColor; background: none; font: inherit; font-size: 16px; font-weight: 600; letter-spacing: -1px; color: var(--gold-deep); cursor: pointer; }
+.g-more::after { content: ''; width: 34px; height: 7px; border-bottom: 1px solid currentColor; border-right: 1px solid currentColor; transform: skewX(45deg); transition: width .2s; }
+.g-more:hover::after { width: 44px; }
+.g-more--light { color: #fff; }
+.g-center { text-align: center; }
+/* 히어로: 가운데 두 줄(가는 글씨 + 굵은 글씨) */
+/* 글 왼쪽 · 사진 오른쪽(사진은 화면 오른쪽 끝을 넘어간다) */
+.g-split { overflow: hidden; padding-block: 130px 150px; }
+.g-split-inner { display: grid; grid-template-columns: 459px 882px; align-items: center; }
+.g-split-photo { width: 882px; height: 520px; object-fit: cover; }
+/* 가운데 제목 + 넓은 사진 */
+.g-wide-photo { display: block; width: min(994px, 100%); aspect-ratio: 994 / 497; margin: 40px auto 0; object-fit: cover; border-radius: 10px; }
+/* 사진을 깔고(.g-bg) 덮개(::before)를 얹는 구역. 사진을 CSS 변수의 url() 로 주면 묶인 CSS 기준 주소(_astro/…)를 찾아 404 가 난다 */
+.g-bleed, .g-band, .g-cta { position: relative; overflow: hidden; }
+.g-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+:is(.g-bleed, .g-band, .g-cta)::before { content: ''; position: absolute; inset: 0; z-index: 1; }
+:is(.g-bleed, .g-band, .g-cta) > .g-wrap { position: relative; z-index: 2; }
+/* 화면 가득 사진 위에 왼쪽 글 */
+.g-bleed { min-height: 887px; box-sizing: border-box; padding: 100px 0; }
+.g-bleed::before { background: linear-gradient(90deg, rgba(255,255,255,.94) 0, rgba(255,255,255,.86) 34%, rgba(255,255,255,0) 68%); }
+/* 사진 + 고르는 목록 */
+.g-pick { display: grid; grid-template-columns: 721px 439px; justify-content: center; align-items: center; gap: 30px; margin-top: 109px; text-align: left; }
+.g-pick-photo { width: 721px; height: 480px; object-fit: cover; }
+.g-pick-list { display: grid; gap: 14px; }
+.g-pick-list button { min-height: 86px; padding: 0 24px; border: 1px solid transparent; border-radius: 4px; background: #f5f5f5; font: inherit; font-size: 24px; line-height: 43.2px; font-weight: 400; letter-spacing: -1px; color: #666; text-align: left; cursor: pointer; transition: background .2s, min-height .2s; }
+.g-pick-list button[aria-pressed="true"] { min-height: 150px; background: #fff; border-color: var(--gold-deep); color: var(--gold-deep); font-weight: 600; }
+.g-pick-list button:focus-visible, .g-more:focus-visible, .g-band-stat:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+/* 어두운 띠 */
+.g-band { height: 330px; box-sizing: border-box; padding-top: 89px; color: #fff; }
+.g-band::before { background: rgba(60,45,30,.72); }
+.g-band-inner { display: flex; justify-content: space-between; align-items: flex-start; }
+.g-band-copy { margin: 0; font-size: 39px; line-height: 50.7px; font-weight: 300; }
+.g-band-copy strong { font-weight: 700; }
+.g-band-stat { display: grid; justify-items: end; margin-top: 65px; color: #fff; }
+.g-band-stat span { font-size: 32px; line-height: 41.6px; font-weight: 300; }
+.g-band-stat strong { font-size: 47px; line-height: 61.1px; font-weight: 700; }
+/* 제목 왼쪽 + 사진 카드 셋 */
+.g-cards-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.g-cards-head > div { max-width: 610px; }
+.g-cards-head .g-more { margin: 0 0 4px; }
+.g-cards { list-style: none; margin: 53px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 403px); justify-content: space-between; }
+.g-card-photo { height: 400px; background: #eee center / cover; }
+.g-cards h3 { margin: 30px 30px 0; font-size: 23px; line-height: 34.5px; font-weight: 700; color: #333; letter-spacing: -1px; }
+.g-cards p { margin: 4px 30px 0; font-size: 18px; line-height: 27px; font-weight: 300; color: #666; }
+/* 장례비용: 사진 왼쪽(화면 왼쪽 끝을 넘어간다) · 글 오른쪽 */
+.price { overflow: hidden; }
+.g-price-head { display: grid; grid-template-columns: 705px 1fr; align-items: start; margin-bottom: 110px; }
+.g-price-photo { width: 970px; height: 520px; margin-left: -220px; object-fit: cover; }
+.g-price-copy { padding-top: 105px; }
+.g-loc-head { margin-bottom: 56px; padding-inline: 20px; }
+/* 채팅 안내 띠 */
+.g-cta { height: 348px; box-sizing: border-box; padding-top: 80px; color: #fff; }
+.g-cta::before { background: rgba(40,36,32,.8); }
+.g-cta-inner { display: grid; grid-template-columns: 853px 1fr; }
+.g-cta-title { margin: 0; font-size: 30px; line-height: 36px; font-weight: 300; }
+.g-cta-title strong { font-weight: 700; }
+.g-cta-body { margin: 110px 0 0; font-size: 19px; line-height: 28.5px; font-weight: 300; }
+.g-cta-body strong { font-weight: 700; }
+.g-cta .g-more { margin-top: 46px; }
+
+/* 1440 보다 좁은 화면: 같은 비율로 줄인다 */
+@media (max-width: 1320px) {
+  .g-h { font-size: clamp(28px, 3.6vw, 48px); line-height: 1.2; }
+  .g-split-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; }
+  .g-split-photo { width: 100%; height: auto; aspect-ratio: 882 / 520; }
+  .g-pick { grid-template-columns: minmax(0, 1.64fr) minmax(0, 1fr); }
+  .g-pick-photo { width: 100%; height: auto; aspect-ratio: 721 / 480; }
+  .g-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .g-card-photo { height: auto; aspect-ratio: 403 / 400; }
+  .g-price-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+  .g-price-photo { width: 100%; height: auto; aspect-ratio: 970 / 520; margin-left: 0; }
+  .g-price-copy { padding-top: 0; align-self: center; }
+  .g-cta-inner { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; }
+  .g-band-copy { font-size: clamp(24px, 3vw, 39px); line-height: 1.3; }
+  .g-band-stat span { font-size: clamp(20px, 2.4vw, 32px); } .g-band-stat strong { font-size: clamp(30px, 3.6vw, 47px); }
+}
+@media (max-width: 860px) {
+  .g { letter-spacing: -.5px; }
+  .g-sec, .g-split { padding-block: 72px; }
+  .g-h { font-size: 28px; } .g-h span, .g-h strong { display: inline; }
+  .g-p { font-size: 16px; line-height: 1.6; } .g-p br, .g-band-copy br, .g-cta-body br { display: none; }
+  .g-more { margin-top: 28px; }
+  .g-split-inner, .g-pick, .g-price-head, .g-cta-inner { grid-template-columns: 1fr; gap: 28px; }
+  .g-split-photo { order: -1; }
+  .g-wide-photo { margin-top: 28px; aspect-ratio: 4 / 3; }
+  .g-bleed { min-height: 0; padding: 72px 0 260px; }
+  .g-bleed::before { background: linear-gradient(180deg, rgba(255,255,255,.96) 0, rgba(255,255,255,.9) 52%, rgba(255,255,255,0) 78%); }
+  .g-bleed .g-bg { object-position: center bottom; }
+  .g-pick { margin-top: 36px; } .g-pick-list { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .g-pick-list button, .g-pick-list button[aria-pressed="true"] { min-height: 52px; padding: 0 8px; font-size: 16px; line-height: 1.3; text-align: center; }
+  .g-band, .g-cta { height: auto; padding: 56px 0; }
+  .g-band-inner { display: grid; gap: 28px; } .g-band-stat { justify-items: start; margin-top: 0; }
+  .g-cards-head { display: grid; } .g-cards-head .g-more { margin-top: 24px; justify-self: start; }
+  .g-cards { grid-template-columns: 1fr; gap: 36px; margin-top: 36px; } .g-card-photo { aspect-ratio: 16 / 10; }
+  .g-cards h3 { margin: 18px 0 0; font-size: 20px; line-height: 1.4; } .g-cards p { margin: 6px 0 0; font-size: 16px; line-height: 1.6; }
+  .g-price-head { margin-bottom: 40px; }
+  .g-cta-title { font-size: 24px; line-height: 1.3; } .g-cta-body { margin-top: 0; font-size: 16px; line-height: 1.6; }
+  .g-loc-head { margin-bottom: 28px; }
+}
+
+/* ── 하위 쪽 틀(21gram 하위 쪽을 1440×900 에서 잰 값. docs/reference/sub-frame.ref.json) ── */
+main:has(> .sub-hero, > .sub-banner) { letter-spacing: -1px; }
+/* 하위 쪽은 「구역 = 한 화면」 을 끄고 기준 여백으로 */
+main:has(> .sub-hero, > .sub-banner) > .section { min-height: 0; display: block; padding-block: 110px; }
+main:has(> .sub-hero, > .sub-banner) .section-head { margin-bottom: 56px; gap: 20px; }
+main:has(> .sub-hero, > .sub-banner) .section-head h2 { font-size: 48px; line-height: 57.6px; font-weight: 700; color: #333; letter-spacing: -1px; }
+main:has(> .sub-hero, > .sub-banner) .section-head p:not(.eyebrow) { font-size: 19px; line-height: 28.5px; font-weight: 300; color: #666; }
+main:has(> .sub-hero, > .sub-banner) .eyebrow { font-size: 22px; line-height: 26.4px; color: #333; }
+/* 소개: 글 왼쪽 + 사진 오른쪽 */
+.sub-hero { padding: 101px 0 130px; }
+.sub-hero-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+.sub-hero h1 { font-size: 48px; line-height: 57.6px; font-weight: 300; color: #333; letter-spacing: -1px; text-wrap: initial; }
+.sub-hero h1 span, .sub-hero h1 strong { display: block; }
+.sub-hero h1 strong { font-weight: 700; }
+.sub-hero-copy { padding-right: 40px; }
+.sub-hero-photo { width: 100%; aspect-ratio: 625 / 413; object-fit: cover; }
+.sub-btn { display: inline-block; margin-top: 47px; padding: 15px 30px; border-radius: 8px; background: var(--brand); color: #fff; font-size: 16px; line-height: 22.8571px; letter-spacing: -1px; transition: background .2s; }
+.sub-btn:hover { background: var(--brand-deep); }
+/* 장례비용 쪽 소개: 조금 넓은 틀 · 굵은 제목 · 둥근 사진 */
+.sub-hero--wide .g-wrap { width: min(1260px, 100% - 40px); }
+.sub-hero--wide h1 { font-weight: 700; }
+.g-h--bold { font-weight: 700; }
+.sub-hero--wide .g-p { font-size: 19.29px; line-height: 28.935px; font-weight: 400; }
+.sub-hero--wide .sub-hero-photo { aspect-ratio: 630 / 416; border-radius: 10px; }
+.sub-hero--wide .sub-btn { padding: 15px 35px; border-radius: 4px; }
+/* 띠 모양 소개(사진 위 가운데 제목). --under 는 투명 메뉴 아래까지 올라간다 */
+.sub-banner { position: relative; overflow: hidden; height: 255.6px; box-sizing: border-box; padding-top: 104px; text-align: center; color: #fff; }
+.sub-banner--under { height: 351.6px; padding-top: 200px; margin-top: -84px; }
+.sub-banner::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgba(30,26,22,.55); }
+.sub-banner > :not(.g-bg) { position: relative; z-index: 2; }
+.sub-banner h1 { font-size: 32.145px; line-height: 38.574px; font-weight: 400; color: #fff; letter-spacing: -1px; }
+.sub-banner p { margin: 15.4px 0 0; font-size: 15px; line-height: 27px; }
+.sub-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 75px; padding: 19px 20px 0; }
+.sub-tabs a { font-size: 16px; line-height: 28.8px; color: rgba(60,55,51,.7); }
+.sub-tabs a:first-child, .sub-tabs a:hover { color: rgb(60,55,51); }
+/* 제목 왼쪽 + 글 오른쪽 소개(추모보석) */
+.sub-lead { padding: 78px 0 60px; }
+.sub-lead-inner { width: min(1000px, 100% - 40px); margin-inline: auto; box-sizing: border-box; padding-left: 88.3px; display: grid; grid-template-columns: 426.7px 1fr; align-items: start; }
+.sub-lead h2 { font-size: 36px; line-height: 43.2px; font-weight: 700; color: var(--gold-deep); letter-spacing: -1px; }
+.sub-lead h2 small { display: block; margin-top: 34px; font-size: 25.71px; line-height: 30.852px; color: #333; }
+.sub-lead-body p { margin: 0 0 27px; font-size: 15px; line-height: 27px; color: rgb(60,55,51); max-width: 400px; }
+.sub-pill { display: inline-block; padding: 11px 50px; border-radius: 9999px; background: var(--brand); color: #fff; font-size: 17px; line-height: 24.2857px; letter-spacing: -1px; }
+/* 어두운 사진 띠 + 가운데 제목 */
+.sub-band { position: relative; overflow: hidden; height: 593px; box-sizing: border-box; padding-top: 256px; text-align: center; color: #fff; }
+.sub-band::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgba(30,26,22,.62); }
+.sub-band > :not(.g-bg) { position: relative; z-index: 2; }
+.sub-band .g-h { color: #fff; }
+.sub-band p { margin: 22px auto 0; max-width: 520px; font-size: 18px; line-height: 21.6px; font-weight: 300; color: #f4f4f4; }
+/* 사진 카드 3열(절차) */
+.step-cards { list-style: none; margin: 104px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px 20px; }
+.step-cards li { display: flex; flex-direction: column; }
+.step-cards img { width: 100%; height: 350px; object-fit: cover; }
+.step-cards h3 { margin: 30px 20px 0; font-size: 23px; line-height: 32.2px; font-weight: 700; color: #333; letter-spacing: -1px; }
+.step-cards p { margin: 10px 20px 0; font-size: 18px; line-height: 27px; font-weight: 300; color: #666; }
+.step-chip { align-self: center; width: 250px; box-sizing: border-box; margin-top: 30px; padding: 15px 12px; border-radius: 4px; background: #f4f4f4; color: var(--gold-deep); font-size: 15px; line-height: 18px; font-weight: 600; text-align: center; }
+a.step-chip:hover { background: #ebebeb; }
+/* 장례비용: 안내 목록 · 구성 줄(사진 왼쪽 + 글 오른쪽) · 숫자 3칸 */
+.price-notes { list-style: none; margin: 0 0 60px; padding: 30px 25px; background: var(--soft); display: grid; font-size: 16px; line-height: 28.8px; color: var(--muted); }
+.price-notes li::before { content: '•  '; white-space: pre; }
+.price-notes strong { font-weight: 700; }
+.plan-rows { display: grid; gap: 61px; }
+.plan-row { display: grid; grid-template-columns: 717px 1fr; gap: 39.7px; }
+.plan-row img { width: 717px; height: 478px; object-fit: cover; }
+.plan-row-body { display: flex; flex-direction: column; padding-top: 28px; }
+.plan-kicker { margin: 0; font-size: 16px; line-height: 16px; color: rgb(60,55,51); }
+.plan-row h2 { margin-top: 12px; font-size: 30px; line-height: 36px; font-weight: 700; color: rgb(60,55,51); letter-spacing: -1px; }
+.plan-incl { margin: 14px 0 0; font-size: 15px; line-height: 27px; color: var(--muted); }
+.plan-prices { margin: auto 0 0; }
+.plan-prices div { display: flex; justify-content: space-between; padding: 22px 0; border-top: 1px solid var(--line); font-size: 22px; line-height: 26.4px; font-weight: 700; color: rgb(60,55,51); }
+.plan-prices dt, .plan-prices dd { margin: 0; }
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin: 0; text-align: center; }
+.stat-row a { display: block; }
+.stat-row .stat-label { display: block; font-size: 19.29px; line-height: 28.935px; color: rgb(60,55,51); }
+.stat-row strong { display: block; margin: 0; font-size: 48px; line-height: 57.6px; font-weight: 700; color: rgb(60,55,51); }
+.stat-row strong small { font-size: 22px; line-height: 26.4px; font-weight: 400; margin-left: 4px; }
+/* 표 */
+.g-table { width: 100%; border-collapse: collapse; border: 1px solid #ececec; font-size: 15px; line-height: 27px; color: rgb(60,55,51); }
+.g-table th, .g-table td { padding: 8px; border-top: 1px solid #ececec; text-align: center; font-weight: 400; }
+.g-table thead th { border-top: 0; background: var(--brand); color: #fff; }
+.g-table tbody th { font-weight: 700; }
+/* 끝 안내 상자 둘 */
+.cta-pair { padding: 0 0 75px; }
+.cta-pair .g-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.cta-box { position: relative; overflow: hidden; height: 165px; box-sizing: border-box; padding: 49px 50px 0; color: #fff; }
+.cta-box::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgba(40,36,32,.7); transition: background .2s; }
+.cta-box:hover::before { background: rgba(40,36,32,.55); }
+.cta-box > :not(.g-bg) { position: relative; z-index: 2; display: block; }
+.cta-box strong { font-size: 30px; line-height: 36px; font-weight: 700; }
+.cta-box span { margin-top: 3px; font-size: 19px; line-height: 28.5px; font-weight: 300; }
+
+@media (max-width: 1320px) {
+  .sub-hero h1, main:has(> .sub-hero, > .sub-banner) .section-head h2 { font-size: clamp(28px, 3.6vw, 48px); line-height: 1.2; }
+  .sub-lead-inner { padding-left: 0; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .plan-row { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; }
+  .plan-row img { width: 100%; height: auto; aspect-ratio: 717 / 478; }
+  .step-cards img { height: auto; aspect-ratio: 403 / 350; }
+  .stat-row strong { display: block; font-size: clamp(26px, 3.6vw, 48px); line-height: 1.2; }
+}
+@media (max-width: 860px) {
+  main:has(> .sub-hero, > .sub-banner) { letter-spacing: -.5px; }
+  main:has(> .sub-hero, > .sub-banner) > .section { padding-block: 64px; }
+  main:has(> .sub-hero, > .sub-banner) .section-head { margin-bottom: 32px; gap: 12px; }
+  main:has(> .sub-hero, > .sub-banner) .section-head p:not(.eyebrow) { font-size: 16px; line-height: 1.6; }
+  main:has(> .sub-hero, > .sub-banner) .eyebrow { font-size: 16px; }
+  .sub-hero { padding: 40px 0 64px; }
+  .sub-hero-inner, .sub-lead-inner, .plan-row, .cta-pair .g-wrap { grid-template-columns: 1fr; gap: 24px; }
+  .sub-hero-copy { padding-right: 0; } .sub-hero-photo { order: -1; }
+  .sub-hero h1 span, .sub-hero h1 strong { display: inline; }
+  .sub-btn { margin-top: 24px; }
+  .sub-banner--under { margin-top: -60px; height: 280px; padding-top: 140px; }
+  .sub-tabs { gap: 0 24px; }
+  .sub-lead { padding: 48px 0 32px; } .sub-lead h2 { font-size: 26px; line-height: 1.3; } .sub-lead h2 small { margin-top: 12px; font-size: 18px; }
+  .sub-band { height: auto; padding: 88px 20px; }
+  .step-cards { grid-template-columns: 1fr; gap: 40px; margin-top: 36px; }
+  .step-cards h3 { margin: 18px 0 0; font-size: 20px; line-height: 1.4; } .step-cards p { margin: 6px 0 0; font-size: 16px; line-height: 1.6; }
+  .step-chip { align-self: stretch; width: auto; margin-top: 16px; }
+  .plan-row-body { padding-top: 0; } .plan-prices { margin-top: 20px; } .plan-prices div { padding: 14px 0; font-size: 18px; }
+  .plan-rows { gap: 48px; }
+  .stat-row { grid-template-columns: 1fr; gap: 24px; } .stat-row .stat-label { display: block; font-size: 16px; }
+  .cta-pair { padding-bottom: 48px; } .cta-box { height: auto; padding: 28px 24px; } .cta-box strong { font-size: 22px; line-height: 1.3; } .cta-box span { font-size: 15px; line-height: 1.5; }
+  .g-table { font-size: 14px; }
+}

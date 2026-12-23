@@ -1,5 +1,7 @@
 ---
 import { TEL, BOOKING, ADDRESS, NAVER_PLACE, BUSAN_ADDRESS, BUSAN_TEL } from '../site.js';
+import ChatWidget from '../components/ChatWidget.astro';
+import '../styles/frame.css';
 // paged: 메인처럼 휠 한 번에 한 섹션씩 넘기는 페이지(index.astro script). 그 페이지에선 아래 히어로 자동 스크롤을 끔
 const { title = '아이헤븐 | 김해 반려동물 장례식장', description = '1:1 담당 장례지도사, 100% 예약제, 개별화장과 보호자 참관. 진실된 책임장례만을 약속하는 김해 반려동물 장례식장 아이헤븐입니다.', paged = false } = Astro.props;
 // 공유 미리보기는 절대 URL만 인식. Astro.url 은 site+base 기준
@@ -60,9 +62,8 @@ const business = {
   <!-- 옛 사이트(iheaven.kr) 심볼 그대로, 건물 간판과 일치 -->
   <link rel="icon" href="favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 </head>
 <body>
   <header class="site-header">
@@ -71,11 +72,12 @@ const business = {
         <img src="logo.svg" alt="" width="120" height="27" />
       </a>
       <nav id="nav" class="nav" aria-label="주요 메뉴" onclick="if (event.target.closest('a')) { this.parentNode.parentNode.classList.remove('is-open'); document.querySelector('.nav-toggle').setAttribute('aria-expanded', 'false') }">
-        <a href="service.html" aria-current={current('service')}>장례서비스</a>
-        <a href="./#price">장례비용</a>
-        <a href="lucete.html" aria-current={current('lucete')}>루세떼</a>
-        <a href="house.html" aria-current={current('house')}>헤븐 하우스</a>
-        <a href="./#location">오시는 길</a>
+        <!-- 메뉴 개수 · 순서는 기준 화면대로 5개(2026-12-23 사용자 지시). 오시는 길은 첫 화면 · 시설안내 쪽에 있다 -->
+        <a href="house.html" aria-current={current('house')}>시설안내</a>
+        <a href="pricing.html" aria-current={current('pricing')}>장례비용</a>
+        <a href="lucete.html" aria-current={current('lucete')}>추모보석</a>
+        <a href="service.html" aria-current={current('service')}>장례절차</a>
+        <a href="goods.html" aria-current={current('goods')}>장례용품</a>
       </nav>
       <div class="header-actions">
         <a class="header-cta" href={`tel:${TEL}`}>24시 장례상담 <strong>{TEL}</strong></a>
@@ -90,7 +92,7 @@ const business = {
   <main data-paged={paged ? '' : undefined}><slot /></main>
   <script>
     // 맨 위(히어로 위)에선 헤더 투명 + 하단 바 숨김 (.is-top). 히어로가 없는 페이지(개인정보 처리방침)는 그대로
-    if (document.querySelector('.hero-media, .intro-inner')) {
+    if (document.querySelector('.hero-media, .intro-inner, .sub-banner--under')) {
       const chrome = document.querySelectorAll('.site-header, .mobile-bar');
       const syncTop = () => chrome.forEach((el) => el.classList.toggle('is-top', scrollY < 10));
       syncTop();
@@ -279,6 +281,7 @@ const business = {
     <a href={`tel:${TEL}`} class="is-primary">전화 상담</a>
     <a href={BOOKING} target="_blank" rel="noopener">예약하기</a>
   </nav>
+  <ChatWidget />
 </body>
 </html>
 
@@ -295,7 +298,7 @@ const business = {
     --line: #e8e4de;
     --soft: #f7f5f2;
     --radius: 16px;
-    --serif: 'Noto Serif KR', 'AppleMyungjo', 'Batang', serif;
+    --serif: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; /* 2026-12-21 프리텐다드로 통일. 이름만 serif */
   }
   * { box-sizing: border-box; }
   /* 모바일에서 링크·버튼을 누를 때 생기는 회색 깜빡임을 사이트 전체에서 끔 (상속돼서 새 링크에도 적용) */
@@ -327,12 +330,15 @@ const business = {
   /* 맨 위(히어로 위)에선 투명 + 흰 글씨. 위 script 가 스크롤 위치로 is-top 을 토글. 모바일 메뉴가 열리면 해제 */
   .site-header { transition: background .3s, box-shadow .3s, border-color .3s; }
   .site-header.is-top:not(.is-open) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-bottom-color: transparent; }
-  .site-header.is-top:not(.is-open) :is(.nav a, .header-cta, .header-cta strong, .nav-toggle) { color: #fff; }
+  .site-header.is-top:not(.is-open) :is(.header-cta, .header-cta strong, .nav-toggle) { color: #fff; }
+  .site-header.is-top:not(.is-open) .nav a { color: rgba(255,255,255,.75); }
   .site-header.is-top:not(.is-open) .brand img { filter: brightness(0) invert(1); }
   .header-inner { --pad: clamp(20px, 3vw, 44px); display: flex; align-items: center; justify-content: space-between; gap: 0 32px; height: 84px; padding-inline: var(--pad); }
-  .nav { display: flex; gap: clamp(25px, 2.4vw + 5px, 45px); font-size: 16px; font-weight: 500; color: var(--ink); }
+  /* 메뉴 글자는 기준 화면 값(19px · 보통 굵기 · 자간 -1px · 회색, 맨 위에서는 흰색 75%). docs/reference/home-frame.ref.json */
+  .nav { display: flex; gap: clamp(20px, 20vw - 190px, 98px); font-size: 19px; font-weight: 400; letter-spacing: -1px; line-height: 34.2px; color: #979797; }
   .nav a:hover, .nav a[aria-current] { color: var(--gold-deep); text-decoration: underline; text-underline-offset: 8px; }
   .nav a[aria-current] { font-weight: 700; }
+  .header-actions .header-book { width: 170px; height: 53px; padding: 0; font-size: 22px; font-weight: 400; letter-spacing: -1px; } /* 기준 화면의 예약 단추 크기 */
   .header-actions { display: flex; align-items: center; gap: 25px; }
   .header-cta { font-size: 14px; color: var(--muted); }
   .header-cta strong { display: block; font-size: 20px; color: var(--gold-deep); line-height: 1.2; transition: color .2s; }
