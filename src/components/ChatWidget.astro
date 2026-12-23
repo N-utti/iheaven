@@ -3,6 +3,16 @@
 import { TEL, BOOKING, BUSAN_TEL, KAKAO, INSTAGRAM } from '../site.js';
 ---
 <div class="chat" data-chat>
+  <!-- 넓은 화면에서 상담 단추 위에 뜨는 안내 말풍선. 크기 · 글자 수치는 기준 화면(docs/reference/chat-label.ref.json)대로 -->
+  <div class="chat-label" hidden>
+    <button type="button" class="chat-label-main">
+      <span class="chat-label-text">
+        <strong class="chat-label-title">채팅으로 빠른 상담을 받아보세요 !</strong>
+        <span class="chat-label-status"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/></svg><span>확인하는 대로 답변드립니다</span></span>
+      </span>
+    </button>
+    <span class="chat-label-close-area"><button type="button" class="chat-label-close" aria-label="상담 안내 닫기"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16.95 8.46a1 1 0 1 0-1.41-1.41L12 10.59 8.46 7.05a1 1 0 0 0-1.41 1.41L10.59 12l-3.54 3.54a1 1 0 1 0 1.41 1.41L12 13.41l3.54 3.54a1 1 0 0 0 1.41-1.41L13.41 12z"/></svg></button></span>
+  </div>
   <button type="button" class="chat-open" aria-expanded="false" aria-controls="chat-panel">
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.4 4.7 3.7 6.2L5 21l4.3-2.3c.9.2 1.8.3 2.7.3 5.5 0 10-3.6 10-8s-4.500-8-10-8z"/></svg>
     <span>상담</span>
@@ -98,7 +108,15 @@ import { TEL, BOOKING, BUSAN_TEL, KAKAO, INSTAGRAM } from '../site.js';
   // 다른 탭이 이 상담의 열쇠를 지웠다(기한 지남을 먼저 알아챘다): 이 탭도 새로 시작한다
   // key 가 null 이면 저장 데이터를 통째로 지운 것(localStorage.clear · 브라우저의 사이트 데이터 삭제): 그 뒤 다른 값이 들어와 있어도 이 탭의 대화는 잊는다
   addEventListener('storage', (e) => { if (token && (e.key === null || (e.key === KEY && !e.newValue && e.oldValue === token))) forget(); });
+  // 안내 말풍선: 이번 방문에서 닫았거나 상담 창을 한 번 열었으면 다시 띄우지 않는다
+  const label = $('.chat-label'), LABEL = 'ih_chat_label';
+  const hideLabel = () => { label.hidden = true; try { sessionStorage.setItem(LABEL, '1'); } catch {} };
+  let labelSeen = false; try { labelSeen = !!sessionStorage.getItem(LABEL); } catch {}
+  if (!labelSeen) setTimeout(() => { if (!isOpen()) label.hidden = false; }, 1500);
+  $('.chat-label-main').addEventListener('click', () => toggle(true));
+  $('.chat-label-close').addEventListener('click', () => { hideLabel(); openBtn.focus(); });
   function toggle(open) {
+    if (open) hideLabel();
     panel.hidden = !open; openBtn.setAttribute('aria-expanded', String(open)); root.classList.toggle('is-open', open);
     cover();
     if (open) { load(); form.body.focus(); } else openBtn.focus();
@@ -139,6 +157,17 @@ import { TEL, BOOKING, BUSAN_TEL, KAKAO, INSTAGRAM } from '../site.js';
   .chat { --chat-bottom: 24px; transition: bottom .3s; position: fixed; right: 20px; bottom: var(--chat-bottom); z-index: 40; font-size: 15px; line-height: 1.5; }
   .chat-open { position: relative; display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 20px; border: 0; border-radius: 26px; background: var(--brand); color: #fff; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.22); }
   .chat-open:hover { background: var(--brand-deep); }
+  .chat-label { position: absolute; right: 0; bottom: calc(100% + 10px); width: 300px; }
+  .chat-label[hidden] { display: none; }
+  .chat-label-main { display: flex; align-items: center; width: 300px; min-height: 70px; box-sizing: border-box; padding: 14px 48px 14px 14px; border: 0; border-radius: 20px; background: #fff; color: rgba(0,0,0,.85); font: inherit; font-size: 16px; cursor: pointer; box-shadow: inset 0 0 2px rgba(255,255,255,.12), 0 0 2px 1px rgba(0,0,0,.05), 0 4px 12px rgba(0,0,0,.15); }
+  .chat-label-text { display: flex; flex-direction: column; gap: 2px; padding: 1px 2px; min-width: 0; flex: 1; }
+  .chat-label-title { display: block; font-size: 15px; font-weight: 700; line-height: 20px; letter-spacing: -.1px; color: #000; text-align: left; }
+  .chat-label-status { display: flex; align-items: center; column-gap: 4px; color: #31a552; }
+  .chat-label-status span { font-size: 13px; line-height: 18px; color: rgba(0,0,0,.4); }
+  .chat-label-close-area { position: absolute; top: 0; right: 0; width: 38px; height: 38px; box-sizing: border-box; padding: 10px 10px 0 0; }
+  .chat-label-close { display: inline-block; width: 28px; height: 28px; box-sizing: border-box; padding: 4px; border: 0; border-radius: 18px; background: rgba(0,0,0,.05); color: rgba(0,0,0,.4); cursor: pointer; }
+  .chat-label-close svg { display: block; }
+  .chat-label-main:focus-visible, .chat-label-close:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .chat-open:focus-visible, .chat-close:focus-visible, .chat-send button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .chat-badge { position: absolute; top: 2px; right: 2px; width: 12px; height: 12px; border-radius: 50%; background: #d43c3c; border: 2px solid #fff; }
   .chat.is-open .chat-open { display: none; }
@@ -206,6 +235,7 @@ import { TEL, BOOKING, BUSAN_TEL, KAKAO, INSTAGRAM } from '../site.js';
     .chat.is-open { inset: 0; z-index: 60; }
     .chat-panel { width: 100%; height: 100dvh; border-radius: 0; }
     .chat.is-open .chat-min { display: none; }
+    .chat-label { display: none; } /* 좁은 화면에서는 띄우지 않는다(기준 화면도 PC 전용) */
     .chat.is-open .chat-close { display: block; }
     .chat-form input, .chat-form textarea { font-size: 16px; } /* 아이폰이 입력 때 화면을 확대하지 않게 */
   }
